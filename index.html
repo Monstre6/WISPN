@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gestionnaire PopNight / Wiseplay</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b14"><meta name="color-scheme" content="dark"><title>Gestionnaire PopNight / Wiseplay</title>
 <style>
 :root{--bg:#f3f5f7;--card:#fff;--soft:#e9eef3;--fg:#131a22;--muted:#5b6774;--line:#d5dde5;--acc:#1f5fa6;--accfg:#fff;--ok:#17703c;--err:#a1261b}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1217;--card:#161c24;--soft:#1e2630;--fg:#e4e9ef;--muted:#97a2ae;--line:#2a3440;--acc:#7db6ee;--accfg:#0b1420;--ok:#7fd29c;--err:#ff9d93}}
@@ -68,27 +68,104 @@ main{grid-template-columns:minmax(0,1fr)}
 .drop{min-width:0;max-width:100%;box-sizing:border-box}
 .drop input{width:100%;max-width:100%;min-width:0}
 #B{--acc:#6d3fc0;--accfg:#fff}
-#secB.on{background:#6d3fc0;color:#fff;border-color:transparent}
-@media(prefers-color-scheme:dark){#B{--acc:#b89cf2;--accfg:#1a0f2e}#secB.on{background:#b89cf2;color:#1a0f2e}}
+@media(prefers-color-scheme:dark){#B{--acc:#b89cf2;--accfg:#1a0f2e}}
+/* ---- onglets principaux ---- */
+.top .bar.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:visible;padding:10px 0}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:14px;text-align:left;white-space:normal;min-width:0}
+.tile .ti{font-size:26px;line-height:1}.tile .tn{font-size:17px;font-weight:800}.tile .ts{font-size:12px;font-weight:500;opacity:.8}
+#secA.on{background:linear-gradient(135deg,#1f5fa6,#2a8de0);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(31,95,166,.35)}
+#secB.on{background:linear-gradient(135deg,#6d3fc0,#b05ae0);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(109,63,192,.35)}
+/* ---- bandeau d'accueil ---- */
+.hero{display:flex;gap:14px;align-items:center;border-radius:16px;padding:18px;color:#fff}
+.heroA{background:linear-gradient(135deg,#17487f,#2a8de0)}.heroB{background:linear-gradient(135deg,#4d2a8f,#b05ae0)}
+.hero .hi{font-size:40px;line-height:1}.hero h1{font-size:22px}.hero p{margin:2px 0 8px;opacity:.92}
+.steps{display:flex;gap:6px;flex-wrap:wrap}.steps span{background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.pills{flex-wrap:wrap;overflow:visible}.pills button{border-radius:999px;padding:9px 14px}
+.drop.big{padding:20px 14px;border-width:2px;font-size:15px}.drop.big .di{display:block;font-size:30px}
+.drop .st{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.drop.done{border-style:solid;border-color:var(--ok)}.drop.done .st{color:var(--ok);font-weight:600}
+/* ---- rangement ---- */
+.chr{display:flex;gap:6px;align-items:center}.chr .tog{flex:1;text-align:left;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.frow{display:flex;gap:5px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.frow .t{flex:1;min-width:0;overflow-wrap:anywhere}.frow button{padding:5px 9px}
+.mvbar{position:sticky;bottom:8px;z-index:6;box-shadow:0 6px 24px rgba(0,0,0,.28);border-color:var(--acc)}
+.mvbar .row{margin-top:8px}
+/* ================= THÈME "GLASS" + ADAPTATION TOUS APPAREILS ================= */
+:root{color-scheme:dark;--bg:#070b14;--card:rgba(255,255,255,.06);--soft:rgba(255,255,255,.09);--fg:#eaf0ff;--muted:#a3b0c8;--line:rgba(255,255,255,.12);--acc:#7db2ff;--accfg:#06101f;--ok:#6fe0a0;--err:#ff9d93;--g1:#4f8cff;--g2:#7a5cff;--glow:rgba(100,130,255,.45)}
+#B{--acc:#c4a7ff;--accfg:#150b2a;--g1:#8b5cf6;--g2:#d45cf0;--glow:rgba(180,90,240,.45)}
+html{-webkit-text-size-adjust:100%}
+body{font-size:clamp(14px,.35vw + 12.6px,17px);color:var(--fg);
+ background:radial-gradient(55% 45% at 12% 0%,rgba(150,80,255,.38),transparent 62%),radial-gradient(50% 42% at 95% 12%,rgba(50,130,255,.32),transparent 62%),radial-gradient(60% 45% at 55% 105%,rgba(236,72,153,.24),transparent 62%),#070b14;
+ background-attachment:fixed;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:1240px}
+.top{background:rgba(9,13,26,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.1)}
+.brand{display:flex;align-items:center;gap:12px;padding:10px 0 0}
+.brand .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#6d5cff,#b05ae0);box-shadow:0 4px 16px rgba(120,90,255,.5)}
+.brand b{display:block;font-size:18px;line-height:1.1}.brand small{color:var(--muted)}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.08)}
+h2{font-size:1.1em;letter-spacing:.2px}
+button,.btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.17);border-radius:999px;color:var(--fg);padding:9px 16px;min-height:40px;transition:transform .12s,box-shadow .15s,background .15s}
+button:hover:not(:disabled){background:rgba(255,255,255,.16)}
+button:active:not(:disabled){transform:scale(.97)}
+button.on,.btn.p{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-color:rgba(255,255,255,.25);box-shadow:0 4px 16px var(--glow)}
+.btn.p:hover:not(:disabled),button.on:hover{filter:brightness(1.1);background:linear-gradient(135deg,var(--g1),var(--g2))}
+.btn.d,button.d{color:var(--err);background:rgba(255,120,110,.10);border-color:rgba(255,120,110,.35)}
+:focus-visible{outline:3px solid #9cc2ff;outline-offset:2px}
+input,select,textarea{background:rgba(6,10,22,.55);border:1px solid rgba(255,255,255,.18);border-radius:14px;color:var(--fg);padding:10px 14px}
+input:focus,select:focus,textarea:focus{outline:2px solid #7db2ff;border-color:transparent}
+input[type=checkbox]{width:20px;height:20px;accent-color:#7a5cff;flex:none}
+option{background:#10172a;color:#eaf0ff}
+::placeholder{color:#7f8ca6}
+.top .bar.tiles{padding:10px 0 12px}
+.tile{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i n" "i s";column-gap:12px;align-items:center;border-radius:999px;padding:10px 20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.tile .ti{grid-area:i}.tile .tn{grid-area:n}.tile .ts{grid-area:s}
+.pills{gap:8px;padding:4px 0}
+.pills button{background:rgba(255,255,255,.07)}
+.pills button.on{box-shadow:0 0 0 1px rgba(255,255,255,.3),0 4px 18px var(--glow)}
+.hero{border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 34px rgba(0,0,0,.35);border-radius:22px}
+.heroA{background:linear-gradient(135deg,rgba(23,72,127,.92),rgba(75,140,255,.75))}
+.heroB{background:linear-gradient(135deg,rgba(77,42,143,.92),rgba(190,90,240,.75))}
+.item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;margin:6px 0}
+.item:hover{background:rgba(255,255,255,.09)}
+.item .item{background:transparent;border-width:0 0 1px;border-radius:0;margin:0}
+.frow{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:7px 10px;margin:5px 0}
+.cathead{background:rgba(255,255,255,.07);border-radius:12px;padding:6px 14px;margin:16px 0 6px}
+.tag{background:rgba(125,178,255,.18);color:#c3dbff;border-radius:999px;padding:2px 10px}
+.drop{background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.25);border-radius:18px}
+.drop:hover{background:rgba(255,255,255,.10)}
+.drop.done{border-color:var(--ok);background:rgba(111,224,160,.08)}
+.poster{border-radius:8px}
+.mvbar{background:linear-gradient(160deg,rgba(40,50,95,.92),rgba(30,25,70,.92));border:1px solid rgba(160,190,255,.5)}
+.msg.ok,.ok{color:var(--ok)}.msg.err,.err{color:var(--err)}
+details summary{padding:2px 0}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+::-webkit-scrollbar{height:8px;width:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:9px}
+@media(min-width:900px){.card{padding:22px}main{gap:18px}.hero{padding:24px}.hero h1{font-size:28px}}
+@media(min-width:1600px){.wrap{max-width:1500px}}
+@media(max-width:600px){.card{border-radius:18px;padding:14px}.tile{padding:9px 12px;column-gap:8px}.tile .ts{display:none}.tile{grid-template-areas:"i n" "i n"}.tile .tn{font-size:15px}.hero{padding:14px}.hero .hi{font-size:30px}.hero h1{font-size:19px}.brand small{display:none}}
+@media(pointer:coarse){button,.btn,select,input:not([type=checkbox]){min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff;color:#000}}
 </style></head><body>
-<div class="top"><div class="wrap bar">
- <button id="secA" class="on" data-act="sec" data-s="A">🎬 Gestionnaire PopNight</button>
- <button id="secB" data-act="sec" data-s="B">📺 Gestionnaire Wiseplay</button>
+<div class="top"><div class="wrap brand"><span class="logo">⬇</span><div><b>Gestionnaire</b><small>Pop Night &amp; Wiseplay</small></div></div><div class="wrap bar tiles">
+ <button id="secA" class="tile on" data-act="sec" data-s="A"><span class="ti">🎬</span><span class="tn">Pop Night</span><span class="ts">Ton site : films &amp; séries</span></button>
+ <button id="secB" class="tile" data-act="sec" data-s="B"><span class="ti">📺</span><span class="tn">Wiseplay</span><span class="ts">Tes playlists .m3u / .w3u</span></button>
 </div></div>
 <main class="wrap">
 
 <!-- ================= SECTION A : INDEX DU SITE ================= -->
 <section id="A">
+ <div class="hero heroA"><div class="hi">🎬</div><div><h1>Pop Night</h1><p>Gère les films et séries de ton site en quelques clics.</p><div class="steps"><span>1 · Ouvre ton index</span><span>2 · Ajoute / range</span><span>3 · Télécharge ou copie</span></div></div></div>
  <div class="card">
-  <h2>Fichier index.html</h2>
-  <div class="row">
-   <label class="btn p">📂 Ouvrir index.html<input id="idxFile" type="file" accept=".html,.htm" hidden></label>
+  <label class="drop big" id="idxDrop"><span class="di">📂</span><b>Ouvre ton index.html</b><small>ou glisse-le n’importe où sur la page</small><span class="st" id="idxSt">Aucun fichier</span><input id="idxFile" type="file" accept=".html,.htm" hidden></label>
+  <div class="row" style="margin-top:10px">
    <button id="undoBtn" data-act="undo" disabled>↶ Annuler</button>
-   <button id="dlBtn" class="btn p" data-act="dlIdx" disabled>💾 Télécharger l’index modifié</button>
+   <button id="dlBtn" class="btn p" data-act="dlIdx" disabled>💾 Télécharger l’index corrigé</button>
+   <button id="cpBtn" class="btn p" data-act="cpIdx" disabled>📋 Copier tout l’index</button>
   </div>
-  <p id="idxMsg" class="msg hint">Aucun index chargé. Tu peux aussi glisser ton index.html n’importe où.</p>
+  <p id="idxMsg" class="msg hint">Les liens uqload sont automatiquement mis au format <b>/embed-xxxx.html</b> à l’export.</p>
  </div>
- <div class="bar">
+ <div class="bar pills">
   <button data-act="sub" data-grp="A" data-p="films">🎬 Films</button>
   <button data-act="sub" data-grp="A" data-p="series">📺 Séries</button>
   <button data-act="sub" data-grp="A" data-p="cats">🗂 Catégories</button>
@@ -132,24 +209,25 @@ main{grid-template-columns:minmax(0,1fr)}
 
 <!-- ================= SECTION B : PLAYLISTS & AFFICHES ================= -->
 <section id="B" class="hidden">
+ <div class="hero heroB"><div class="hi">📺</div><div><h1>Wiseplay</h1><p>Ajoute, remplace et range les liens de tes playlists films et séries.</p><div class="steps"><span>1 · Charge tes playlists</span><span>2 · Modifie</span><span>3 · Télécharge ou copie</span></div></div></div>
  <div class="card">
-  <h2>Fichiers de playlists</h2>
   <div class="row">
-   <label class="drop">Playlist films (.m3u)<input id="bFilms" type="file" accept=".m3u,.m3u8"></label>
-   <label class="drop">Playlist séries (.w3u)<input id="bSeries" type="file" accept=".w3u,.json"></label>
+   <label class="drop big" id="dFilms"><span class="di">🎞</span><b>Playlist films</b><small>.m3u</small><span class="st" id="stF">Aucun fichier</span><input id="bFilms" type="file" accept=".m3u,.m3u8" hidden></label>
+   <label class="drop big" id="dSeries"><span class="di">📚</span><b>Playlist séries</b><small>.w3u</small><span class="st" id="stS">Aucun fichier</span><input id="bSeries" type="file" accept=".w3u,.json" hidden></label>
   </div>
-  <p id="bLoad" class="msg hint">Charge les fichiers à modifier. Les originaux ne sont jamais écrasés.</p>
+  <p id="bLoad" class="msg hint">Les fichiers originaux ne sont jamais écrasés.</p>
   <p id="bCounts" class="hint"></p>
-  <div class="row"><input id="tmdbKey" class="grow" type="password" placeholder="Clé API TMDB (v3 ou v4)"><button data-act="testKey">Tester</button></div>
+  <div class="row"><input id="tmdbKey" class="grow" type="password" placeholder="Clé API TMDB (v3 ou v4) — pour les affiches"><button data-act="testKey">Tester</button></div>
   <p id="keyMsg" class="msg"></p>
-  <div class="row"><button class="btn p" data-act="genB">💾 Télécharger les playlists modifiées</button></div>
+  <h2 style="margin-top:6px">Récupérer le résultat</h2>
+  <div class="row"><select id="outWhich" title="Fichier à copier"><option value="films">Copier : films (.m3u)</option><option value="series">Copier : séries (.w3u)</option></select><button class="btn p" data-act="genB">💾 Tout télécharger</button><button class="btn p" data-act="genCopy">📋 Copier tout</button></div>
   <p id="genMsg" class="msg"></p>
  </div>
- <div class="bar">
-  <button data-act="sub" data-grp="B" data-p="add">➕ Ajout de liens</button>
-  <button data-act="sub" data-grp="B" data-p="rep">🔁 Remplacement</button>
-  <button data-act="sub" data-grp="B" data-p="err">⚠️ Erreurs</button>
-  <button data-act="sub" data-grp="B" data-p="range">📂 Rangement films</button>
+ <div class="bar pills">
+  <button data-act="sub" data-grp="B" data-p="add">➕ Ajouter</button>
+  <button data-act="sub" data-grp="B" data-p="rep">🔁 Remplacer</button>
+  <button data-act="sub" data-grp="B" data-p="range">🗂 Ranger</button>
+  <button data-act="sub" data-grp="B" data-p="err">⚠️ Vérifier</button>
  </div>
 
  <div class="pane" data-grp="B" data-p="add">
@@ -219,29 +297,21 @@ main{grid-template-columns:minmax(0,1fr)}
 
  <div class="pane" data-grp="B" data-p="err">
   <div class="card">
-   <div class="row"><button class="btn p" data-act="bAudit">ANALYSER</button><button data-act="bRepair">CORRIGER ET TÉLÉCHARGER</button></div>
+   <div class="row"><button class="btn p" data-act="bAudit">🔍 Analyser</button><button class="btn p" data-act="bRepair">⬇️ Corriger et télécharger</button><button class="btn p" data-act="bRepairCopy">📋 Corriger et tout copier</button></div>
+   <p class="hint">« Copier » prend le fichier choisi dans la liste « Copier : … » en haut de la page. Les liens uqload sont convertis en /embed-xxxx.html.</p>
    <p id="auditSum" class="msg hint"></p><p id="repMsg" class="msg"></p></div>
   <div id="auditList" class="card"></div>
  </div>
 
  <div class="pane" data-grp="B" data-p="range">
-  <div class="card"><h2>1 · Ranger automatiquement</h2>
-   <div class="grid2">
-    <div class="field"><label>Catégories</label><select id="rCo"><option value="az">De A à Z</option><option value="keep">Ordre actuel</option></select></div>
-    <div class="field"><label>Films dans chaque catégorie</label><select id="rFo"><option value="az">De A à Z</option><option value="za">De Z à A</option><option value="keep">Ordre actuel</option></select></div>
-   </div>
-   <div class="row" style="margin-top:10px"><button class="btn p" data-act="rAll">Ranger les films</button></div>
-   <p id="rAllMsg" class="msg"></p></div>
-  <div class="card"><h2>2 · Déplacer les films cochés</h2>
-   <div class="grid2">
-    <div class="field"><label>Catégorie de destination</label><input id="rCat" list="catDL"></div>
-    <div class="field"><label>Position</label><select id="rPos"><option value="top">Premier rang</option><option value="middle">Milieu</option><option value="bottom" selected>Fin</option></select></div>
-   </div>
-   <div class="row" style="margin-top:10px"><button data-act="rSelAll">Tout cocher</button><button data-act="rSelNone">Tout décocher</button><button class="btn p" data-act="rGo">Déplacer les cochés</button></div>
-   <p id="rMvMsg" class="msg"></p></div>
-  <div class="card"><h2>3 · Ordre des catégories</h2><div id="cList"></div></div>
-  <div class="card"><h2>Catégorie à ranger</h2><select id="rView" style="width:100%"></select><small class="hint">Choisis une catégorie, puis range ses films avec ▲ ▼.</small></div>
-  <div class="card"><h2>4 · Films de la catégorie</h2><p id="rSum" class="hint"></p><div id="rList"></div></div>
+  <div class="card"><h2>🗂 Ranger tes films</h2>
+   <p class="hint">Touche une catégorie pour l’ouvrir. <b>▲ ▼</b> déplacent, <b>✎</b> renomme la catégorie. Coche des films pour les envoyer dans une autre catégorie.</p>
+   <div class="row"><button class="btn p" data-act="rSortAll">🔤 Tout trier A→Z</button><button data-act="rSortCats">Catégories A→Z</button><button data-act="rSortFilms">Films A→Z</button><button data-act="rOpenAll">Tout ouvrir / fermer</button></div>
+   <p id="rgSum" class="hint"></p><p id="rgMsg" class="msg"></p></div>
+  <div id="rBox" style="display:grid;gap:10px"></div>
+  <div id="rMoveBar" class="card mvbar hidden"><b id="rSelN"></b>
+   <div class="row"><select id="rCat" class="grow"></select><select id="rPos"><option value="top">Au début</option><option value="bottom" selected>À la fin</option></select></div>
+   <div class="row"><button class="btn p" data-act="rGo">➡️ Déplacer</button><button data-act="rSelNone">Décocher</button></div></div>
  </div>
 </section>
 </main>
@@ -262,9 +332,12 @@ const TK=new Map();
 const toks=t=>{if(!TK.has(t))TK.set(t,norm(t).split(' ').filter(w=>w&&!STOP.has(w)&&!/^s?\d+(e\d*)?$/.test(w)));return TK.get(t)};
 const jac=(a,b)=>{const x=new Set(a),y=new Set(b);if(!x.size||!y.size)return 0;let i=0;x.forEach(w=>{if(y.has(w))i++});return i/(x.size+y.size-i)};
 const keyOf=u=>{const m=u.match(/(?:embed-|\/e\/|\/v\/|\/d\/)([a-z0-9]{8,})/i);return m?m[1].toLowerCase():u.toLowerCase().replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,'')};
-const fixUrl=u=>{u=String(u||'').trim().replace(/^["'<]+|["'>]+$/g,'').replace(/^http:\/\//i,'https://').replace(/([?&])autoplay=1&?/i,'$1').replace(/[?&]$/,'');const m=u.match(/^https:\/\/(uqload\.[a-z]+)\/(?:embed-)?([a-z0-9]+)(?:\.html)?(?:[?#].*)?$/i);return m?`https://${m[1].toLowerCase()}/embed-${m[2]}.html`:u};
+/* uqload : https://uqload.XX/abcd.html (ou /abcd, ou /embed-abcd) -> https://uqload.XX/embed-abcd.html */
+const uqFix=u=>{u=String(u||'').trim();const m=u.match(/^https?:\/\/(?:www\.)?(uqload\.[a-z.]+)\/(?:embed-)?([a-z0-9_-]+?)(?:\.html?)?\/?(?:[?#].*)?$/i);return m?`https://${m[1].toLowerCase()}/embed-${m[2]}.html`:u};
+const fixUrl=u=>{u=String(u||'').trim().replace(/^["'<]+|["'>]+$/g,'').replace(/^http:\/\//i,'https://').replace(/([?&])autoplay=1&?/i,'$1').replace(/[?&]$/,'');return uqFix(u)};
 const okUrl=u=>/^https?:\/\/[^\s\/]+\.[^\s\/]+\/\S+/.test(u);
-const extractUrls=t=>(String(t).match(/https?:\/\/[^\s<>"'`]+/gi)||[]).map(u=>u.replace(/[),.;\]}]+$/g,''));
+const extractUrls=t=>(String(t).match(/https?:\/\/[^\s<>"'`]+|\b(?:www\.)?uqload\.[a-z]{2,}\/[^\s<>"'`]+/gi)||[]).map(u=>u.replace(/[),.;\]}]+$/g,'')).map(u=>/^https?:/i.test(u)?u:'https://'+u);
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
 const cleanCat=g=>{const c=clean(String(g||'').replace(/^\s*(HD|SD|FHD|4K)\s*\|\s*/i,'').replace(/\s*\|\s*/g,' · '));return /^catalogue\b/i.test(c)?c:(c?'Catalogue '+c:'')};
 const cleanT=t=>clean(String(t||'').replace(/\s*\[(HD|SD|FHD|4K|VF|VOSTFR|FR)\]\s*/gi,' ').replace(/\s*\((HD|SD|FHD|4K|VF|VOSTFR)\)\s*/gi,' ').replace(/^\s*(HD|SD|FHD|4K|VF|VOSTFR)\s*[|:–-]\s*/i,''));
 const sx=t=>{let m;
@@ -295,13 +368,13 @@ function loadIndex(t){
 }
 function buildIndex(){
  const P=A.P,E=A.eps;
- const fh='\n                <option value="">-- Selectionnez un film --</option>\n'+A.films.map(g=>`                <optgroup label="${esc(g.l)}">\n`+g.it.map(i=>`                    <option value="${esc(i.u)}">${esc(i.t)}</option>\n`).join('')+'                </optgroup>\n').join('');
+ const fh='\n                <option value="">-- Selectionnez un film --</option>\n'+A.films.map(g=>`                <optgroup label="${esc(g.l)}">\n`+g.it.map(i=>`                    <option value="${esc(uqFix(i.u))}">${esc(i.t)}</option>\n`).join('')+'                </optgroup>\n').join('');
  const sh='\n<option value="">-- Sélectionnez le nom de la série --</option>\n'+A.series.map(g=>`<optgroup label="${esc(g.l)}">\n`+g.n.map(n=>`<option value="${esc(n)}">${esc(n)}</option>\n`).join('')+'</optgroup>\n').join('');
  const names=Object.keys(E).filter(n=>Object.keys(E[n]).some(s=>Object.keys(E[n][s]).length));
- const ob='{\n'+names.map(n=>'            '+JSON.stringify(n)+': {\n'+Object.keys(E[n]).filter(s=>Object.keys(E[n][s]).length).map(s=>'                '+s+': {\n'+Object.keys(E[n][s]).map(e=>'                    '+e+': '+JSON.stringify(E[n][s][e])).join(',\n')+'\n                }').join(',\n')+'\n            }').join(',\n')+'\n        }';
+ const ob='{\n'+names.map(n=>'            '+JSON.stringify(n)+': {\n'+Object.keys(E[n]).filter(s=>Object.keys(E[n][s]).length).map(s=>'                '+s+': {\n'+Object.keys(E[n][s]).map(e=>'                    '+e+': '+JSON.stringify(uqFix(E[n][s][e]))).join(',\n')+'\n                }').join(',\n')+'\n            }').join(',\n')+'\n        }';
  return A.txt.slice(0,P.a[0])+fh+A.txt.slice(P.a[1],P.b[0])+sh+A.txt.slice(P.b[1],P.c[0])+ob+A.txt.slice(P.c[1]);
 }
-async function openIndex(f){try{loadIndex(await f.text());setMsg('idxMsg',`${f.name} chargé : ${A.films.reduce((a,g)=>a+g.it.length,0)} films · ${Object.keys(A.eps).length} séries.`,'ok')}catch(e){A.txt='';setMsg('idxMsg','Fichier non reconnu : '+e.message,'err')}renderA()}
+async function openIndex(f){try{loadIndex(await f.text());const m=`${f.name} chargé : ${A.films.reduce((a,g)=>a+g.it.length,0)} films · ${Object.keys(A.eps).length} séries.`;setMsg('idxMsg',m,'ok');$('idxSt').textContent='✅ '+m}catch(e){A.txt='';setMsg('idxMsg','Fichier non reconnu : '+e.message,'err');$('idxSt').textContent='❌ Fichier non reconnu'}$('idxDrop').classList.toggle('done',!!A.txt);renderA()}
 
 /* --- lecture des listes (texte, M3U, W3U/JSON, ZIP) --- */
 function parseText(txt,mode){
@@ -525,7 +598,7 @@ function rErr(){
  $('errList').innerHTML=A.iss.map((x,i)=>`<div class="item"><span class="t">${esc(x.m)}</span>${x.fix?`<button data-act="fix" data-i="${i}">Corriger</button>`:'<span class="tag">à vérifier</span>'}</div>`).join('')}
 function renderA(){
  $('undoBtn').disabled=!A.hist.length;
- $('dlBtn').disabled=!A.txt;
+ $('dlBtn').disabled=!A.txt;$('cpBtn').disabled=!A.txt;
  $('bulk').classList.toggle('hidden',!['films','series'].includes(A.p));
  setOpts($('mv'),(A.p==='series'?A.series:A.films).map(g=>({v:g.l,l:g.l})));
  $('selInfo').textContent=A.sel.size?A.sel.size+' coché(s)':'';
@@ -553,7 +626,8 @@ document.addEventListener('click',e=>{
 ACT.sec=d=>sec(d.s);
 ACT.sub=d=>sub(d.grp,d.p);
 ACT.undo=()=>{if(!undo())alert('Rien à annuler.');renderA()};
-ACT.dlIdx=()=>{if(A.txt)download('index.html',buildIndex(),'text/html')};
+ACT.dlIdx=()=>{if(A.txt){download('index.html',buildIndex(),'text/html');renderA();setMsg('idxMsg','Index corrigé téléchargé (liens uqload en /embed-).','ok')}};
+ACT.cpIdx=async()=>{if(!A.txt)return;const t=buildIndex(),ok=await copyText(t);renderA();setMsg('idxMsg',ok?`📋 Index copié (${t.length.toLocaleString('fr')} caractères) — colle-le dans ton fichier.`:'Copie impossible : utilise le téléchargement.',ok?'ok':'err')};
 ACT.selAll=()=>{if(A.p==='films')A.films.forEach((g,gi)=>g.it.forEach((x,i)=>A.sel.add(`f|${gi}|${i}`)));else if(A.p==='series')A.series.forEach(g=>g.n.forEach(n=>A.sel.add('s|'+n)));renderA()};
 ACT.selNone=()=>{A.sel.clear();renderA()};
 ACT.bmv=()=>{
@@ -604,7 +678,7 @@ $('aSearch').addEventListener('input',renderA);
 document.addEventListener('change',e=>{
  const c=e.target;
  if(c.dataset&&c.dataset.sel!==undefined){c.checked?A.sel.add(c.dataset.sel):A.sel.delete(c.dataset.sel);$('selInfo').textContent=A.sel.size?A.sel.size+' coché(s)':'';return}
- if(c.dataset&&c.dataset.rs!==undefined){const b=blocks()[+c.dataset.rs];if(b){c.checked?SB.rs.add(b.key):SB.rs.delete(b.key)}}
+ if(c.dataset&&c.dataset.rs!==undefined){const b=blocks()[+c.dataset.rs];if(b){c.checked?SB.rs.add(b.key):SB.rs.delete(b.key)}renderMoveBar()}
 });
 </script>
 <script>
@@ -620,7 +694,7 @@ function parseM3U(txt){
   for(let j=i+1;j<L.length;j++){const v=L[j].trim();if(v&&!v.startsWith('#')){url=v;i=j;break}}
   items.push({meta:c<0?l:l.slice(0,c),title:c<0?'Sans titre':l.slice(c+1).trim(),url})}
  return{items}}
-const serializeM3U=d=>'#EXTM3U\n'+d.items.map(x=>`${x.meta},${x.title}\n${x.url||''}`).join('\n')+'\n';
+const serializeM3U=d=>'#EXTM3U\n'+d.items.map(x=>`${x.meta},${x.title}\n${uqFix(x.url||'')}`).join('\n')+'\n';
 async function tmdb(path,params={}){
  const key=SB.key.trim();if(!key)throw new Error('Saisis ta clé TMDB.');
  const u=new URL('https://api.themoviedb.org/3'+path);
@@ -639,8 +713,8 @@ async function loadB(file,kind){
  if(!file)return;
  try{
   const t=await file.text();
-  if(kind==='tv'){const o=JSON.parse(t);if(!Array.isArray(o.groups))throw new Error('W3U invalide (groups introuvable).');SB.series=o;SB.sName=file.name}
-  else{const m=parseM3U(t);if(!m.items.length)throw new Error('aucune entrée #EXTINF trouvée.');SB.films=m;SB.fName=file.name}
+  if(kind==='tv'){const o=JSON.parse(t);if(!Array.isArray(o.groups))throw new Error('W3U invalide (groups introuvable).');SB.series=o;SB.sName=file.name;$('stS').textContent=`✅ ${file.name} · ${o.groups.length} série(s)`;$('dSeries').classList.add('done');$('outWhich').value=SB.films?$('outWhich').value:'series'}
+  else{const m=parseM3U(t);if(!m.items.length)throw new Error('aucune entrée #EXTINF trouvée.');SB.films=m;SB.fName=file.name;$('stF').textContent=`✅ ${file.name} · ${m.items.length} entrée(s)`;$('dFilms').classList.add('done')}
   setMsg('bLoad',`${file.name} chargé.`,'ok');
  }catch(e){setMsg('bLoad','Erreur : '+e.message,'err')}
  renderB()}
@@ -832,7 +906,8 @@ function auditB(){
   if(!clean(it.title))add(SB.fName,'warn',`${w} : titre manquant`,()=>{it.title='Élément '+(i+1)});
   if(!/^#EXTINF/i.test(it.meta||''))add(SB.fName,'warn',`${w} : en-tête EXTINF incorrect`,()=>{it.meta='#EXTINF:-1'});
   if(!it.url)add(SB.fName,'err',`${w} : lien absent`);
-  else if(!/^https?:\/\//i.test(it.url))add(SB.fName,'err',`${w} : lien non HTTP(S)`)});
+  else if(!/^https?:\/\//i.test(it.url))add(SB.fName,'err',`${w} : lien non HTTP(S)`);
+  else if(uqFix(it.url)!==it.url)add(SB.fName,'warn',`${w} : lien uqload à mettre en /embed-`,()=>{it.url=uqFix(it.url)})});
  if(SB.series)SB.series.groups.forEach((serie,i)=>{
   const sn=`« ${serie.name||'Série '+(i+1)} »`;
   if(!clean(serie.name))add(SB.sName,'warn',`Nom manquant dans le groupe ${i+1}`,()=>{serie.name='Série '+(i+1)});
@@ -849,6 +924,7 @@ function auditB(){
     const u=ep?.url||ep?.link||'';
     if(!u)add(SB.sName,'err',`${sl} : lien absent (épisode ${k+1})`);
     else if(!/^https?:\/\//i.test(u))add(SB.sName,'err',`${sl} : lien non HTTP(S) (épisode ${k+1})`);
+    else if(uqFix(u)!==u)add(SB.sName,'warn',`${sl} : lien uqload à mettre en /embed- (épisode ${k+1})`,()=>{if(ep.url)ep.url=uqFix(ep.url);if(ep.link)ep.link=uqFix(ep.link)});
     if(!clean(ep?.name))add(SB.sName,'warn',`${sl} : nom d’épisode manquant`,()=>{ep.name='Épisode '+(k+1)})})})});
  return F}
 function renderAudit(){
@@ -856,15 +932,27 @@ function renderAudit(){
  $('auditSum').textContent=F.length?`${F.length} point(s) · ${fx} corrigeable(s) automatiquement · ${F.length-fx} à vérifier à la main.`:'Clique sur ANALYSER.';
  $('auditList').innerHTML=F.map(f=>`<div class="item"><span class="t">${esc(f.m)}</span><span class="tag">${f.fix?'corrigeable':'à vérifier'}</span></div>`).join('')}
 ACT.bAudit=()=>{SB.audit=auditB();renderAudit()};
+/* fichiers de sortie : les liens uqload sont toujours remis en /embed-xxxx.html */
+function seriesOut(){const c=JSON.parse(JSON.stringify(SB.series));stations(c).forEach(s=>{if(s.url)s.url=uqFix(s.url);if(s.link)s.link=uqFix(s.link)});return JSON.stringify(c,null,2)}
+function outFiles(){const o=[];
+ if(SB.series)o.push({k:'series',name:SB.sName,content:seriesOut(),type:'application/json'});
+ if(SB.films)o.push({k:'films',name:SB.fName,content:serializeM3U(SB.films),type:'audio/x-mpegurl'});
+ return o}
+async function doCopy(msgId,prefix=''){
+ const f=outFiles();if(!f.length)return setMsg(msgId,'Charge d’abord une playlist.','err');
+ const x=f.find(a=>a.k===$('outWhich').value)||f[0];
+ const ok=await copyText(x.content);
+ setMsg(msgId,ok?`${prefix}📋 ${x.name} copié en entier (${x.content.length.toLocaleString('fr')} caractères). Colle-le où tu veux.`:'Copie impossible ici : utilise le téléchargement.',ok?'ok':'err')}
+function repairB(){const F=auditB();let n=0;F.forEach(f=>{if(f.fix){try{f.fix();n++}catch(e){}}});SB.audit=auditB();return n}
 ACT.bRepair=()=>{
- const F=auditB();let n=0;
- F.forEach(f=>{if(f.fix){try{f.fix();n++}catch(e){}}});
- const files=[];
- if(SB.series){download(SB.sName,JSON.stringify(SB.series,null,2),'application/json');files.push(SB.sName)}
- if(SB.films){download(SB.fName,serializeM3U(SB.films),'audio/x-mpegurl');files.push(SB.fName)}
- SB.audit=auditB();
- setMsg('repMsg',n?`${n} correction(s) appliquée(s). ${files.length} fichier(s) téléchargé(s).`:'Rien à corriger automatiquement.',n?'ok':'');
+ const n=repairB(),f=outFiles();
+ f.forEach(x=>download(x.name,x.content,x.type));
+ setMsg('repMsg',(n?`${n} correction(s) appliquée(s). `:'Rien à corriger automatiquement. ')+`${f.length} fichier(s) téléchargé(s).`,f.length?'ok':'err');
  renderB()};
+ACT.bRepairCopy=async()=>{
+ const n=repairB();renderB();
+ await doCopy('repMsg',n?`${n} correction(s) appliquée(s). `:'Rien à corriger. ')};
+ACT.genCopy=()=>doCopy('genMsg');
 
 /* ----- rangement des films ----- */
 function blocks(){
@@ -872,62 +960,89 @@ function blocks(){
  (SB.films?.items||[]).forEach(it=>{const c=filmCat(it),k=c+'\u001f'+(it.title||'');if(!m.has(k))m.set(k,{cat:c,title:it.title||'',key:k,items:[]});m.get(k).items.push(it)});
  return[...m.values()]}
 function setItems(bl){SB.films.items=bl.flatMap(b=>b.items)}
+const catList=()=>[...new Set(blocks().map(b=>b.cat))];
+const catCmp=(a,b)=>!a?1:!b?-1:coll.compare(a,b);
+const byTitle=(a,b)=>coll.compare(a.title,b.title);
+const need=()=>{if(!SB.films){setMsg('rgMsg','Charge d’abord la playlist films.','err');return false}return true};
+function rebuild(orderFn,sortFn){
+ const bl=blocks();let order=[...new Set(bl.map(b=>b.cat))];
+ if(orderFn)order=orderFn(order);
+ const out=order.flatMap(c=>{let g=bl.filter(b=>b.cat===c);if(sortFn)g=sortFn(c,g);return g}).flatMap(b=>b.items);
+ if(out.length!==SB.films.items.length)return false;
+ SB.films.items=out;return true}
+function renderMoveBar(){
+ const n=SB.rs.size;
+ $('rMoveBar').classList.toggle('hidden',!n);
+ $('rSelN').textContent=n+' film(s) coché(s)';
+ setOpts($('rCat'),[...catList().filter(c=>!isAff(c)).map(c=>({v:c,l:c||'Sans catégorie'})),{v:'__new',l:'➕ Nouvelle catégorie…'}])}
 function rRange(){
- if(!SB.films){$('rList').innerHTML='<p class="hint">Charge la playlist films.</p>';$('cList').innerHTML='';return}
- const all=blocks(),bl=all.filter(b=>!isAff(b.cat)),cats=[...new Set(bl.map(b=>b.cat))];
- const cur=cats.includes(SB.view)?SB.view:cats[0];SB.view=cur;
- $('rView').innerHTML=cats.map(c=>`<option value="${esc(c)}" ${c===cur?'selected':''}>${esc(c||'Sans catégorie')}</option>`).join('');
- $('rSum').textContent=`${bl.length} film(s) · ${SB.films.items.length} source(s) · ${cats.length} catégorie(s).`;
- $('rList').innerHTML=bl.filter(b=>b.cat===cur).map(b=>{const i=all.findIndex(x=>x.key===b.key);return `<div class="item"><input type="checkbox" data-rs="${i}" ${SB.rs.has(b.key)?'checked':''}><span class="t">${esc(b.title||'Film sans titre')} <small>${b.items.length} source(s)</small></span><button data-act="rMove" data-i="${i}" data-d="-1">▲</button><button data-act="rMove" data-i="${i}" data-d="1">▼</button></div>`}).join('')||'<p class="hint">Aucun film dans cette catégorie.</p>';
- $('cList').innerHTML=cats.map((c,i)=>`<div class="item"><span class="t"><b>${esc(c||'Sans catégorie')}</b> <small>${bl.filter(b=>b.cat===c).length} film(s)</small></span><button data-act="cMoveB" data-i="${i}" data-d="-1">▲</button><button data-act="cMoveB" data-i="${i}" data-d="1">▼</button></div>`).join('')}
+ const box=$('rBox');
+ if(!SB.films){box.innerHTML='<div class="card"><p class="hint">Charge d’abord la playlist films (en haut de la page).</p></div>';$('rgSum').textContent='';$('rMoveBar').classList.add('hidden');return}
+ const all=blocks(),cats=catList().filter(c=>!isAff(c));
+ $('rgSum').textContent=`${all.filter(b=>!isAff(b.cat)).length} film(s) · ${cats.length} catégorie(s)`;
+ box.innerHTML=cats.map((c,ci)=>{
+  const ec=esc(c),mine=all.map((b,i)=>[b,i]).filter(([b])=>b.cat===c),open=SB.open.has(c);
+  const head=`<div class="chr"><button class="tog" data-act="rOpen" data-c="${ec}">${open?'▾':'▸'} <b>${esc(c||'Sans catégorie')}</b> <span class="tag">${mine.length} film(s)</span></button><button data-act="cRenB" data-c="${ec}" title="Renommer la catégorie">✎</button><button data-act="cMoveB" data-c="${ec}" data-d="-1" ${ci?'':'disabled'}>▲</button><button data-act="cMoveB" data-c="${ec}" data-d="1" ${ci<cats.length-1?'':'disabled'}>▼</button></div>`;
+  if(!open)return `<div class="card">${head}</div>`;
+  const tools=`<div class="row" style="margin:8px 0"><button data-act="rSortCat" data-c="${ec}">🔤 Trier A→Z</button><button data-act="rSelCat" data-c="${ec}">☑ Tout cocher</button></div>`;
+  const rows=mine.map(([b,i],k)=>`<div class="frow"><input type="checkbox" data-rs="${i}" ${SB.rs.has(b.key)?'checked':''}><span class="t">${esc(b.title||'Film sans titre')}${b.items.length>1?` <small>${b.items.length} sources</small>`:''}</span><button data-act="rEdge" data-i="${i}" data-w="top" title="Tout en haut" ${k?'':'disabled'}>⤒</button><button data-act="rMove" data-i="${i}" data-d="-1" ${k?'':'disabled'}>▲</button><button data-act="rMove" data-i="${i}" data-d="1" ${k<mine.length-1?'':'disabled'}>▼</button></div>`).join('');
+  return `<div class="card">${head}${tools}${rows}</div>`}).join('')||'<div class="card"><p class="hint">Aucun film.</p></div>';
+ renderMoveBar()}
+ACT.rOpen=d=>{SB.open.has(d.c)?SB.open.delete(d.c):SB.open.add(d.c);renderB()};
+ACT.rOpenAll=()=>{if(!need())return;const cats=catList().filter(c=>!isAff(c));if(cats.every(c=>SB.open.has(c)))SB.open.clear();else cats.forEach(c=>SB.open.add(c));renderB()};
 ACT.rMove=d=>{
  const bl=blocks(),i=+d.i,cur=bl[i];if(!cur)return;
  const pos=bl.map((b,k)=>b.cat===cur.cat?k:-1).filter(k=>k>=0),p=pos.indexOf(i),q=p+ +d.d;
  if(p<0||q<0||q>=pos.length)return;
  [bl[pos[p]],bl[pos[q]]]=[bl[pos[q]],bl[pos[p]]];setItems(bl);renderB()};
+ACT.rEdge=d=>{
+ const cur=blocks()[+d.i];if(!cur)return;
+ rebuild(null,(c,g)=>{if(c!==cur.cat)return g;const r=g.filter(b=>b.key!==cur.key),me=g.find(b=>b.key===cur.key);return d.w==='top'?[me,...r]:[...r,me]});
+ renderB()};
 ACT.cMoveB=d=>{
- const bl=blocks(),order=[...new Set(bl.map(b=>b.cat))],i=+d.i,j=i+ +d.d;
- if(j<0||j>=order.length)return;
- [order[i],order[j]]=[order[j],order[i]];
- const out=[];order.forEach(c=>bl.filter(b=>b.cat===c).forEach(b=>out.push(...b.items)));
- SB.films.items=out;renderB()};
-ACT.rSelCat=d=>{const bl=blocks(),t=bl[+d.i];if(!t)return;bl.filter(x=>x.cat===t.cat).forEach(x=>SB.rs.add(x.key));renderB()};
-ACT.rSelAll=()=>{blocks().forEach(b=>SB.rs.add(b.key));renderB()};
+ const all=catList(),vis=all.filter(c=>!isAff(c)),i=vis.indexOf(d.c),j=i+ +d.d;
+ if(i<0||j<0||j>=vis.length)return;
+ const a=all.indexOf(vis[i]),b=all.indexOf(vis[j]);[all[a],all[b]]=[all[b],all[a]];
+ rebuild(()=>all);renderB()};
+ACT.cRenB=d=>{
+ if(!need())return;
+ const old=d.c,v=clean(prompt('Nouveau nom de la catégorie',old)||'').replace(/"/g,"'");
+ if(!v||v===old)return;
+ const ex=catList().find(c=>c!==old&&norm(c)===norm(v));let to=v;
+ if(ex){if(!confirm(`« ${ex} » existe déjà. Fusionner « ${old} » dedans ?`))return;to=ex}
+ SB.films.items.forEach(it=>{if(filmCat(it)===old)setCat(it,to)});
+ if(SB.open.delete(old))SB.open.add(to);
+ SB.rs.clear();rebuild();
+ setMsg('rgMsg',`« ${old||'Sans catégorie'} » renommée en « ${to} ».`,'ok');renderB()};
+ACT.rSortCat=d=>{if(!need())return;rebuild(null,(c,g)=>c===d.c?[...g].sort(byTitle):g);setMsg('rgMsg',`« ${d.c||'Sans catégorie'} » triée de A à Z.`,'ok');renderB()};
+ACT.rSortCats=()=>{if(!need())return;rebuild(o=>[...o.filter(c=>!isAff(c)).sort(catCmp),...o.filter(isAff)]);setMsg('rgMsg','Catégories triées de A à Z.','ok');renderB()};
+ACT.rSortFilms=()=>{if(!need())return;rebuild(null,(c,g)=>isAff(c)?g:[...g].sort(byTitle));setMsg('rgMsg','Films triés de A à Z dans chaque catégorie.','ok');renderB()};
+ACT.rSortAll=()=>{if(!need())return;rebuild(o=>[...o.filter(c=>!isAff(c)).sort(catCmp),...o.filter(isAff)],(c,g)=>isAff(c)?g:[...g].sort(byTitle));setMsg('rgMsg','Catégories et films triés de A à Z. Aucun lien supprimé.','ok');renderB()};
+ACT.rSelCat=d=>{blocks().filter(b=>b.cat===d.c).forEach(b=>SB.rs.add(b.key));renderB()};
 ACT.rSelNone=()=>{SB.rs.clear();renderB()};
-ACT.rAll=()=>{
- if(!SB.films)return;
- const bl=blocks(),g=new Map();
- bl.forEach(b=>{if(!g.has(b.cat))g.set(b.cat,[]);g.get(b.cat).push(b)});
- let cats=[...g.keys()];
- if($('rCo').value==='az')cats.sort((a,b)=>!a?1:!b?-1:coll.compare(a,b));
- const fo=$('rFo').value,out=[];
- cats.forEach(c=>{let l=g.get(c);if(fo!=='keep')l=[...l].sort((a,b)=>fo==='za'?coll.compare(b.title,a.title):coll.compare(a.title,b.title));l.forEach(b=>out.push(...b.items))});
- if(out.length!==SB.films.items.length)return setMsg('rAllMsg','Rangement annulé (contrôle interne).','err');
- SB.films.items=out;setMsg('rAllMsg','Rangement terminé. Aucun lien supprimé.','ok');renderB()};
 ACT.rGo=()=>{
- const to=clean($('rCat').value),where=$('rPos').value;
- if(!SB.films)return;
- if(!to)return setMsg('rMvMsg','Indique la catégorie de destination.','err');
+ if(!need())return;
+ let to=$('rCat').value;
+ if(to==='__new'){to=clean(prompt('Nom de la nouvelle catégorie')||'').replace(/"/g,"'");if(!to)return}
  const bl=blocks(),moved=bl.filter(b=>SB.rs.has(b.key));
- if(!moved.length)return setMsg('rMvMsg','Coche au moins un film.','err');
+ if(!moved.length)return setMsg('rgMsg','Coche au moins un film.','err');
  const rest=bl.filter(b=>!SB.rs.has(b.key));
  moved.forEach(b=>{b.items.forEach(it=>setCat(it,to));b.cat=to});
- rest.splice(insertIdx(rest,b=>b.cat,to,where),0,...moved);
- setItems(rest);SB.rs.clear();
- setMsg('rMvMsg',`${moved.length} film(s) déplacé(s) dans « ${to} ».`,'ok');renderB()};
+ rest.splice(insertIdx(rest,b=>b.cat,to,$('rPos').value),0,...moved);
+ setItems(rest);SB.rs.clear();SB.open.add(to);
+ setMsg('rgMsg',`${moved.length} film(s) déplacé(s) dans « ${to} ».`,'ok');renderB()};
 
 /* ----- téléchargement ----- */
 ACT.genB=()=>{
  const n=[];
- if(SB.series){download(SB.sName,JSON.stringify(SB.series,null,2),'application/json');n.push(SB.sName)}
- if(SB.films){download(SB.fName,serializeM3U(SB.films),'audio/x-mpegurl');n.push(SB.fName)}
+ outFiles().forEach(x=>{download(x.name,x.content,x.type);n.push(x.name)});
  setMsg('genMsg',n.length?`${n.length} fichier(s) téléchargé(s). Les originaux ne sont pas écrasés.`:'Charge d’abord une playlist.',n.length?'ok':'err')};
 
 /* ===================== DÉMARRAGE ===================== */
 
 /* ===== Plusieurs films : titres -> TMDB -> file d'attente ===== */
-SB.mHits=[];SB.queue=[];
-$('rView').onchange=()=>{SB.view=$('rView').value;renderB()};
+SB.mHits=[];SB.queue=[];SB.open=new Set();
+
 function renderQCount(){const n=SB.queue.reduce((a,q)=>a+extractUrls(q.links).length,0);$('qCount').textContent=`${SB.queue.length} film(s) · ${n} lien(s)`;$('qAdd').disabled=!n}
 function renderQueue(){
  const mv=$('mType').value==='movie';
