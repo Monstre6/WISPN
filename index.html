@@ -146,7 +146,22 @@ details summary{padding:2px 0}
 @media(pointer:coarse){button,.btn,select,input:not([type=checkbox]){min-height:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{body{background:#fff;color:#000}}
+.top .wrap.brand{padding:10px 12px 0}.top .wrap.bar.tiles{padding:10px 12px 12px}
+.logoc{width:36px;height:36px;object-fit:contain;background:#fff;border-radius:8px;flex:none;padding:3px}
+.tvl .item{flex-wrap:nowrap;gap:6px;padding:8px}.tvl .item .t{min-width:0}.tvl .item small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvl .item button{flex:0 0 auto;min-width:40px;padding:6px 8px}
+.tvl .cathead{display:flex;align-items:center;gap:6px}.tvl .cathead>span{flex:1;min-width:0}.tvl .cathead button{flex:0 0 auto;padding:4px 10px}
+.tvform{display:grid;gap:8px;width:100%;margin-top:10px}.tvform input{width:100%}
+summary{font-weight:700}
+#tvWork .row>#tvUndo{flex:1 1 100%}
+@media(max-width:600px){.tvl .item{flex-wrap:wrap;justify-content:flex-end}.tvl .item .t{flex:1 1 calc(100% - 46px)}.tvl .item button{min-height:36px;min-width:46px}
+ #B .drop.big{flex:1 1 0;padding:10px 4px;font-size:13px}#B .drop.big b,#B .drop.big small,#B .drop.big .st{display:block;overflow-wrap:anywhere}#B .drop.big .st{font-size:11px}#B .card>.row:first-child{flex-wrap:nowrap}}
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body{background-attachment:scroll}.top{background:#0a0f1d}
+.item,.frow{content-visibility:auto;contain-intrinsic-size:auto 80px}
+#oops{position:fixed;left:10px;right:10px;bottom:10px;z-index:20;background:#3a1418;border:1px solid var(--err);border-radius:16px;padding:14px}
 </style></head><body>
+<div id="oops" class="hidden"><b>Oups, quelque chose n’a pas marché.</b><br>Tes fichiers d’origine sont intacts.<div class="row" style="margin-top:8px"><button onclick="this.closest('#oops').classList.add('hidden')">Continuer</button><button onclick="location.reload()">Recharger la page</button></div></div>
 <div class="top"><div class="wrap brand"><span class="logo">⬇</span><div><b>Gestionnaire</b><small>Pop Night &amp; Wiseplay</small></div></div><div class="wrap bar tiles">
  <button id="secA" class="tile on" data-act="sec" data-s="A"><span class="ti">🎬</span><span class="tn">Pop Night</span><span class="ts">Ton site : films &amp; séries</span></button>
  <button id="secB" class="tile" data-act="sec" data-s="B"><span class="ti">📺</span><span class="tn">Wiseplay</span><span class="ts">Tes playlists .m3u / .w3u</span></button>
@@ -155,7 +170,7 @@ details summary{padding:2px 0}
 
 <!-- ================= SECTION A : INDEX DU SITE ================= -->
 <section id="A">
- <div class="hero heroA"><div class="hi">🎬</div><div><h1>Pop Night</h1><p>Gère les films et séries de ton site en quelques clics.</p><div class="steps"><span>1 · Ouvre ton index</span><span>2 · Ajoute / range</span><span>3 · Télécharge ou copie</span></div></div></div>
+ <p class="hint">Ouvre ton index → modifie → télécharge.</p>
  <div class="card">
   <label class="drop big" id="idxDrop"><span class="di">📂</span><b>Ouvre ton index.html</b><small>ou glisse-le n’importe où sur la page</small><span class="st" id="idxSt">Aucun fichier</span><input id="idxFile" type="file" accept=".html,.htm" hidden></label>
   <div class="row" style="margin-top:10px">
@@ -209,25 +224,51 @@ details summary{padding:2px 0}
 
 <!-- ================= SECTION B : PLAYLISTS & AFFICHES ================= -->
 <section id="B" class="hidden">
- <div class="hero heroB"><div class="hi">📺</div><div><h1>Wiseplay</h1><p>Ajoute, remplace et range les liens de tes playlists films et séries.</p><div class="steps"><span>1 · Charge tes playlists</span><span>2 · Modifie</span><span>3 · Télécharge ou copie</span></div></div></div>
+ <p class="hint">Ouvre tes listes → modifie → télécharge.</p>
  <div class="card">
   <div class="row">
    <label class="drop big" id="dFilms"><span class="di">🎞</span><b>Playlist films</b><small>.m3u</small><span class="st" id="stF">Aucun fichier</span><input id="bFilms" type="file" accept=".m3u,.m3u8" hidden></label>
    <label class="drop big" id="dSeries"><span class="di">📚</span><b>Playlist séries</b><small>.w3u</small><span class="st" id="stS">Aucun fichier</span><input id="bSeries" type="file" accept=".w3u,.json" hidden></label>
+   <label class="drop big" id="tvDrop"><span class="di">📡</span><b>Chaînes TV</b><small>.m3u</small><span class="st" id="tvSt">Aucun fichier</span><input id="tvFile" type="file" accept=".m3u,.m3u8,.txt" multiple hidden></label>
   </div>
-  <p id="bLoad" class="msg hint">Les fichiers originaux ne sont jamais écrasés.</p>
-  <p id="bCounts" class="hint"></p>
-  <div class="row"><input id="tmdbKey" class="grow" type="password" placeholder="Clé API TMDB (v3 ou v4) — pour les affiches"><button data-act="testKey">Tester</button></div>
-  <p id="keyMsg" class="msg"></p>
+  <p id="bLoad" class="msg hint">Tes fichiers d’origine restent intacts.</p>
+  
   <h2 style="margin-top:6px">Récupérer le résultat</h2>
-  <div class="row"><select id="outWhich" title="Fichier à copier"><option value="films">Copier : films (.m3u)</option><option value="series">Copier : séries (.w3u)</option></select><button class="btn p" data-act="genB">💾 Tout télécharger</button><button class="btn p" data-act="genCopy">📋 Copier tout</button></div>
+  <div class="row"><select id="outWhich" title="Fichier à copier"><option value="films">Copier : films (.m3u)</option><option value="series">Copier : séries (.w3u)</option><option value="tv">Copier : chaînes TV (.m3u)</option></select><button class="btn p" data-act="genB">💾 Tout télécharger</button><button class="btn p" data-act="genCopy">📋 Copier</button><button data-act="bUndo">↶ Annuler</button></div>
   <p id="genMsg" class="msg"></p>
  </div>
  <div class="bar pills">
+  <button data-act="sub" data-grp="B" data-p="tv">📡 Chaînes TV</button>
   <button data-act="sub" data-grp="B" data-p="add">➕ Ajouter</button>
   <button data-act="sub" data-grp="B" data-p="rep">🔁 Remplacer</button>
   <button data-act="sub" data-grp="B" data-p="range">🗂 Ranger</button>
   <button data-act="sub" data-grp="B" data-p="err">⚠️ Vérifier</button>
+ </div>
+
+ <div id="keyGate" class="card hidden"><h2>🔑 Mot de passe films &amp; séries</h2>
+  <p class="hint">Entre ta clé TMDB (elle sert à trouver les affiches). Elle n’est pas demandée pour la TV.</p>
+  <div class="row"><input id="tmdbKey" class="grow" type="password" placeholder="Clé TMDB"><button class="btn p" data-act="testKey">Valider</button></div>
+  <p id="keyMsg" class="msg"></p></div>
+ <button id="keyChange" class="hidden" data-act="keyReset">🔑 Changer la clé TMDB</button>
+
+ <div class="pane" data-grp="B" data-p="tv">
+  <div id="tvEmpty" class="card"><p>Ouvre une ou plusieurs listes avec <b>📡 Chaînes TV</b> ci-dessus.</p>
+   <div class="row"><button data-act="tvDemo">🧪 Essayer un exemple</button><button id="tvResume" class="hidden" data-act="tvResume">🕘 Reprendre</button></div></div>
+  <div id="tvWork" class="hidden" style="display:grid;gap:10px">
+   <div class="card"><div class="row"><select id="tvSel" class="grow" aria-label="Liste affichée"></select><button data-act="tvClose">Fermer cette liste</button></div></div>
+   <details class="card"><summary>➕ Ajouter une chaîne</summary><div class="tvform">
+     <input id="tvN" placeholder="Nom"><input id="tvU" inputmode="url" placeholder="Lien https://…">
+     <input id="tvC" list="tvCats" placeholder="Catégorie"><input id="tvL" inputmode="url" placeholder="Logo (facultatif)">
+     <button class="btn p" data-act="tvAdd">Ajouter</button></div><p id="tvAddMsg" class="msg"></p></details>
+   <details class="card"><summary>📋 Ajouter plusieurs chaînes</summary>
+     <p class="hint">Colle une liste .m3u, ou une chaîne par ligne : <b>Nom https://lien</b></p><textarea id="tvMany"></textarea>
+     <label class="row" style="margin:8px 0"><input type="checkbox" id="tvUpd" checked> Remplacer le lien si le nom existe</label>
+     <button class="btn p" data-act="tvAddMany">Ajouter</button><p id="tvManyMsg" class="msg"></p></details>
+   <div class="card">
+     <div class="row"><input id="tvQ" class="grow" placeholder="🔍 Chercher"><select id="tvCatF" class="grow"></select><button id="tvUndo" data-act="tvUndo">↶ Annuler</button></div>
+     <p id="tvMsg" class="msg"></p><div id="tvBox" class="tvl"></div></div>
+  </div>
+  <datalist id="tvCats"></datalist>
  </div>
 
  <div class="pane" data-grp="B" data-p="add">
@@ -238,7 +279,7 @@ details summary{padding:2px 0}
    </div>
    <div id="movieBox" class="field hidden" style="margin-top:8px"><label for="mTitles">Titres des films (un par ligne)</label><textarea id="mTitles" rows="4" placeholder="Ex.&#10;Inception&#10;Dune"></textarea><small class="hint">Chaque titre affiche ses résultats TMDB. Clique sur « Ajouter » pour mettre le bon film dans la file.</small></div>
    <div class="row" style="margin-top:8px"><button class="btn p" data-act="tmdbSearch">Rechercher</button></div>
-   <p id="sMsg" class="msg"></p><div id="tmdbRes"></div><p id="tSel" class="msg hint">Pas besoin de TMDB : écris le nom ci-dessus, puis colle les liens.</p>
+   <p id="sMsg" class="msg"></p><div id="tmdbRes"></div><p id="tSel" class="msg hint"></p><button data-act="manual">🖼 Pas trouvé ? Mettre mon lien d’affiche</button>
   </div>
   <div id="placeCard" class="card hidden"><h2>2 · Où ajouter</h2>
    <div id="tvPlace" class="grid2">
@@ -252,6 +293,7 @@ details summary{padding:2px 0}
     <div class="field"><label>Catégorie du film</label><input id="mCat" list="catDL" value="HD | Films"></div>
     <div class="field"><label>Position</label><select id="mPos"><option value="top">Premier rang</option><option value="middle">Milieu</option><option value="bottom" selected>Fin</option></select></div>
    </div>
+   <div class="field" style="margin-top:10px"><label>Affiche (obligatoire)</label><input id="pImg" inputmode="url" placeholder="https://…image.jpg"></div>
    <div class="field" style="margin-top:10px"><label>Liens (texte libre accepté)</label><textarea id="linksIn" placeholder="Saison 1&#10;https://...&#10;Saison 2&#10;https://..."></textarea></div>
    <p id="linkCount" class="msg hint"></p>
    <div class="row"><button class="btn p" id="addBtn" data-act="addLinks" disabled>Ajouter à la playlist</button></div>
@@ -283,20 +325,18 @@ details summary{padding:2px 0}
    <p id="rMsg" class="msg"></p></div>
  </div>
 
- <div class="pane" data-grp="B" data-p="post">
-  <div class="card"><h2>1 · Film, série ou saison</h2>
-   <div class="grid2">
-    <div class="field"><label>Playlist</label><select id="pKind"><option value="movie">Films — M3U</option><option value="tv">Séries — W3U</option></select></div>
-    <div class="field"><label>Élément</label><select id="pTarget"></select></div>
-   </div>
-   <p id="pInfo" class="msg hint"></p></div>
-  <div class="card"><h2>2 · Chercher la bonne affiche</h2>
-   <div class="row"><input id="pSearch" class="grow" placeholder="Titre"><button class="btn p" data-act="pSearch">Rechercher</button></div>
-   <div id="pResults"></div><p id="pMsg" class="msg"></p></div>
- </div>
-
  <div class="pane" data-grp="B" data-p="err">
-  <div class="card">
+  <div class="card"><h2>📺 Chaînes TV</h2>
+   <label class="drop">📂 Ajouter mon fichier TV (.m3u)<input id="tvcFile" type="file" accept=".m3u,.m3u8,.txt" multiple hidden></label>
+   <p id="tvcName" class="hint">Aucune liste ouverte</p><p id="tvcMsg" class="msg"></p>
+   <div id="tvcBody" class="hidden"><p><b id="tvcSum"></b></p>
+    <button id="tvcGo" class="btn p" style="width:100%" data-act="tvcLogos">🔍 Vérifier et chercher les logos</button>
+    <button id="tvcFix" class="hidden" style="width:100%;margin-top:8px" data-act="tvcFix"></button>
+    <div id="tvcBugs" style="margin-top:8px"></div><div id="tvcRes"></div>
+    <h2 style="margin-top:12px">Ma liste complète</h2>
+    <div class="row"><button class="btn p" data-act="tvcSave">💾 Télécharger le fichier</button><button data-act="tvcCopy">📋 Copier tout le code</button></div>
+    <p id="tvcOut" class="msg"></p><textarea id="tvcCode" readonly wrap="off" aria-label="Code complet de la liste"></textarea></div></div>
+  <div class="card"><h2>🎬 Films &amp; séries</h2>
    <div class="row"><button class="btn p" data-act="bAudit">🔍 Analyser</button><button class="btn p" data-act="bRepair">⬇️ Corriger et télécharger</button><button class="btn p" data-act="bRepairCopy">📋 Corriger et tout copier</button></div>
    <p class="hint">« Copier » prend le fichier choisi dans la liste « Copier : … » en haut de la page. Les liens uqload sont convertis en /embed-xxxx.html.</p>
    <p id="auditSum" class="msg hint"></p><p id="repMsg" class="msg"></p></div>
@@ -319,6 +359,7 @@ details summary{padding:2px 0}
 <script>
 /* ===================== OUTILS COMMUNS ===================== */
 const $=id=>document.getElementById(id);
+const later=fn=>{let t;return()=>{clearTimeout(t);t=setTimeout(fn,180)}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=t=>String(t??'').replace(/\s+/g,' ').trim();
 const norm=t=>clean(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -374,7 +415,7 @@ function buildIndex(){
  const ob='{\n'+names.map(n=>'            '+JSON.stringify(n)+': {\n'+Object.keys(E[n]).filter(s=>Object.keys(E[n][s]).length).map(s=>'                '+s+': {\n'+Object.keys(E[n][s]).map(e=>'                    '+e+': '+JSON.stringify(uqFix(E[n][s][e]))).join(',\n')+'\n                }').join(',\n')+'\n            }').join(',\n')+'\n        }';
  return A.txt.slice(0,P.a[0])+fh+A.txt.slice(P.a[1],P.b[0])+sh+A.txt.slice(P.b[1],P.c[0])+ob+A.txt.slice(P.c[1]);
 }
-async function openIndex(f){try{loadIndex(await f.text());const m=`${f.name} chargé : ${A.films.reduce((a,g)=>a+g.it.length,0)} films · ${Object.keys(A.eps).length} séries.`;setMsg('idxMsg',m,'ok');$('idxSt').textContent='✅ '+m}catch(e){A.txt='';setMsg('idxMsg','Fichier non reconnu : '+e.message,'err');$('idxSt').textContent='❌ Fichier non reconnu'}$('idxDrop').classList.toggle('done',!!A.txt);renderA()}
+async function openIndex(f){if(A.txt&&buildIndex()!==A.base&&!confirm('Tu as des changements non enregistrés. Ouvrir ce fichier quand même ?'))return;try{loadIndex(await f.text());A.base=buildIndex();const m=`${f.name} chargé : ${A.films.reduce((a,g)=>a+g.it.length,0)} films · ${Object.keys(A.eps).length} séries.`;setMsg('idxMsg',m,'ok');$('idxSt').textContent='✅ '+m}catch(e){A.txt='';setMsg('idxMsg','Fichier non reconnu : '+e.message,'err');$('idxSt').textContent='❌ Fichier non reconnu'}$('idxDrop').classList.toggle('done',!!A.txt);renderA()}
 
 /* --- lecture des listes (texte, M3U, W3U/JSON, ZIP) --- */
 function parseText(txt,mode){
@@ -626,8 +667,8 @@ document.addEventListener('click',e=>{
 ACT.sec=d=>sec(d.s);
 ACT.sub=d=>sub(d.grp,d.p);
 ACT.undo=()=>{if(!undo())alert('Rien à annuler.');renderA()};
-ACT.dlIdx=()=>{if(A.txt){download('index.html',buildIndex(),'text/html');renderA();setMsg('idxMsg','Index corrigé téléchargé (liens uqload en /embed-).','ok')}};
-ACT.cpIdx=async()=>{if(!A.txt)return;const t=buildIndex(),ok=await copyText(t);renderA();setMsg('idxMsg',ok?`📋 Index copié (${t.length.toLocaleString('fr')} caractères) — colle-le dans ton fichier.`:'Copie impossible : utilise le téléchargement.',ok?'ok':'err')};
+ACT.dlIdx=()=>{if(A.txt){download('index.html',buildIndex(),'text/html');A.base=buildIndex();renderA();setMsg('idxMsg','Index corrigé téléchargé (liens uqload en /embed-).','ok')}};
+ACT.cpIdx=async()=>{if(!A.txt)return;const t=buildIndex(),ok=await copyText(t);if(ok)A.base=t;renderA();setMsg('idxMsg',ok?`📋 Index copié (${t.length.toLocaleString('fr')} caractères) — colle-le dans ton fichier.`:'Copie impossible : utilise le téléchargement.',ok?'ok':'err')};
 ACT.selAll=()=>{if(A.p==='films')A.films.forEach((g,gi)=>g.it.forEach((x,i)=>A.sel.add(`f|${gi}|${i}`)));else if(A.p==='series')A.series.forEach(g=>g.n.forEach(n=>A.sel.add('s|'+n)));renderA()};
 ACT.selNone=()=>{A.sel.clear();renderA()};
 ACT.bmv=()=>{
@@ -673,7 +714,7 @@ ACT.fixAll=()=>{fixAll();renderA()};
 /* ----- branchements des champs de la section A ----- */
 $('idxFile').onchange=e=>{const f=e.target.files[0];if(f)openIndex(f);e.target.value=''};
 $('iFiles').onchange=async e=>{await importFiles(e.target.files);e.target.value=''};
-$('aSearch').addEventListener('input',renderA);
+$('aSearch').addEventListener('input',later(renderA));
 ['pFc','pSc','pPos','pRepl'].forEach(id=>$(id).addEventListener('change',()=>{if(A.p==='add')renderA()}));
 document.addEventListener('change',e=>{
  const c=e.target;
@@ -686,15 +727,17 @@ document.addEventListener('change',e=>{
 const SB={films:null,series:null,fName:'PopNight_Films.m3u',sName:'PopNight_serie.w3u',key:'',p:'add',sel:null,selType:null,hits:[],hitType:'',pHits:[],rs:new Set(),audit:[],listW:'series'};
 const poster=p=>p?'https://image.tmdb.org/t/p/w500'+p:'';
 const coll=new Intl.Collator('fr',{numeric:true,sensitivity:'base'});
+const commaAt=l=>{let q=false;for(let i=0;i<l.length;i++){if(l[i]==='"')q=!q;else if(l[i]===','&&!q)return i}return l.indexOf(',')};
 function parseM3U(txt){
- const L=txt.replace(/^﻿/,'').split(/\r?\n/),items=[];
- for(let i=0;i<L.length;i++){
-  const l=L[i].trim();if(!l.startsWith('#EXTINF:'))continue;
-  const c=l.indexOf(',');let url='';
-  for(let j=i+1;j<L.length;j++){const v=L[j].trim();if(v&&!v.startsWith('#')){url=v;i=j;break}}
-  items.push({meta:c<0?l:l.slice(0,c),title:c<0?'Sans titre':l.slice(c+1).trim(),url})}
- return{items}}
-const serializeM3U=d=>'#EXTM3U\n'+d.items.map(x=>`${x.meta},${x.title}\n${uqFix(x.url||'')}`).join('\n')+'\n';
+ const L=txt.replace(/^\uFEFF/,'').split(/\r?\n/),items=[];let head='#EXTM3U',cur=null;
+ while(L.length&&!L[L.length-1].trim())L.pop();
+ for(const l of L){const t=l.trim();
+  if(t.startsWith('#EXTINF:')){const c=commaAt(t);cur={meta:c<0?t:t.slice(0,c),title:c<0?'Sans titre':t.slice(c+1).trim(),url:'',pre:[],post:[]};items.push(cur)}
+  else if(!cur){if(t.startsWith('#EXTM3U'))head=t}
+  else if(!cur.url&&t&&!t.startsWith('#'))cur.url=t;
+  else if(t)(cur.url?cur.post:cur.pre).push(t)}
+ return{head,items}}
+const serializeM3U=d=>(d.head||'#EXTM3U')+'\n'+d.items.map(x=>[`${x.meta},${x.title}`,...(x.pre||[]),uqFix(x.url||''),...(x.post||[])].join('\n')).join('\n')+'\n';
 async function tmdb(path,params={}){
  const key=SB.key.trim();if(!key)throw new Error('Saisis ta clé TMDB.');
  const u=new URL('https://api.themoviedb.org/3'+path);
@@ -704,31 +747,35 @@ async function tmdb(path,params={}){
  const r=await fetch(u,{headers:h});if(!r.ok)throw new Error('Erreur TMDB '+r.status);return r.json()}
 async function seasonImg(id,sn,fallback){if(!sn)return fallback;try{const d=await tmdb(`/tv/${id}/season/${sn}`,{language:'fr-FR'});return poster(d.poster_path)||fallback}catch(e){return fallback}}
 function resultRow(r,i,act,label){return `<div class="item">${r.poster_path?`<img class="poster" src="${poster(r.poster_path)}" alt="">`:'<div class="poster"></div>'}<span class="t"><b>${esc(r.title||r.name)}</b> <small>${esc((r.release_date||r.first_air_date||'').slice(0,4))}</small></span><button class="btn p" data-act="${act}" data-i="${i}">${label}</button></div>`}
-function stations(node,out=[]){(node.stations||[]).forEach(x=>out.push(x));(node.groups||node.seasons||[]).forEach(x=>stations(x,out));return out}
+function stations(node,out=[]){(node.stations||node.episodes||[]).forEach(x=>out.push(x));(node.groups||node.seasons||[]).forEach(x=>stations(x,out));return out}
 const isAff=c=>nc(c||'')===nc('Affiches');
 function filmCats(){return[...new Set((SB.films?.items||[]).map(filmCat).filter(c=>c&&!isAff(c)))]}
 
 /* ----- chargement des fichiers ----- */
+const bBase={tv:null,movie:null};
+const bOut=k=>k==='tv'?(SB.series?seriesOut():null):(SB.films?serializeM3U(SB.films):null);
+const bDirty=k=>bOut(k)!==null&&bOut(k)!==bBase[k];
 async function loadB(file,kind){
  if(!file)return;
+ if(bDirty(kind)&&!confirm('Tu as des changements non enregistrés. Ouvrir ce fichier quand même ?'))return;
  try{
   const t=await file.text();
   if(kind==='tv'){const o=JSON.parse(t);if(!Array.isArray(o.groups))throw new Error('W3U invalide (groups introuvable).');SB.series=o;SB.sName=file.name;$('stS').textContent=`✅ ${file.name} · ${o.groups.length} série(s)`;$('dSeries').classList.add('done');$('outWhich').value=SB.films?$('outWhich').value:'series'}
   else{const m=parseM3U(t);if(!m.items.length)throw new Error('aucune entrée #EXTINF trouvée.');SB.films=m;SB.fName=file.name;$('stF').textContent=`✅ ${file.name} · ${m.items.length} entrée(s)`;$('dFilms').classList.add('done')}
+  bBase[kind]=bOut(kind);BH.length=0;
+  if(SB.p==='tv')sub('B','add');
   setMsg('bLoad',`${file.name} chargé.`,'ok');
  }catch(e){setMsg('bLoad','Erreur : '+e.message,'err')}
  renderB()}
-$('bFilms').onchange=e=>loadB(e.target.files[0],'movie');
-$('bSeries').onchange=e=>loadB(e.target.files[0],'tv');
-$('tmdbKey').addEventListener('input',e=>{SB.key=e.target.value});
+$('bFilms').onchange=e=>{loadB(e.target.files[0],'movie');e.target.value=''};
+$('bSeries').onchange=e=>{loadB(e.target.files[0],'tv');e.target.value=''};
 
 function renderB(){
- $('bCounts').textContent=`Séries : ${SB.series?SB.series.groups.length+' groupe(s)':'non chargées'} · Films : ${SB.films?SB.films.items.length+' entrée(s)':'non chargés'}`;
  $('catDL').innerHTML=filmCats().map(c=>`<option value="${esc(c)}">`).join('');
+ if(SB.p==='tv'&&typeof tvRender==='function')tvRender();
  if(SB.p==='add')rAddB();
  if(SB.p==='rep')rRep();
- if(SB.p==='post')rPost();
- if(SB.p==='err')renderAudit();
+ if(SB.p==='err'){renderAudit();if(typeof tvcRender==='function')tvcRender()};
  if(SB.p==='range')rRange()}
 
 /* ----- ajout de liens (TMDB) ----- */
@@ -767,12 +814,22 @@ ACT.pick=d=>{
  $('tvPlace').classList.toggle('hidden',SB.selType!=='tv');
  $('moviePlace').classList.toggle('hidden',SB.selType!=='movie');
  $('tSel').textContent='Sélection : '+SB.sel.title;
- $('sNew').value='';linkInfo()};
+ $('sNew').value='';$('pImg').value=SB.sel.poster;linkInfo()};
+const okImg=u=>/^https?:\/\/[^\s"]+$/i.test(u);
+ACT.manual=()=>{const t=$('mType').value,title=t==='tv'?clean($('mName').value):clean($('mTitles').value.split('\n')[0]);
+ if(!title)return setMsg('sMsg','Écris d’abord le titre.','err');
+ if(t==='tv'?!SB.series:!SB.films)return setMsg('sMsg','Ouvre d’abord la playlist '+(t==='tv'?'séries.':'films.'),'err');
+ SB.sel={id:null,title,poster:''};SB.selType=t;$('pImg').value='';$('placeCard').classList.remove('hidden');
+ $('tvPlace').classList.toggle('hidden',t!=='tv');$('moviePlace').classList.toggle('hidden',t!=='movie');
+ if(t==='tv')setOpts($('sTarget'),SB.series.groups.map((g,i)=>({v:String(i),l:g.name})));
+ $('tSel').textContent='Titre : '+title;linkInfo();$('pImg').focus()};
 ACT.addLinks=async()=>{
  const typed=clean($('mName').value);
  const sel=SB.sel||{id:null,title:typed,poster:''};
  if(!sel.title)return setMsg('addMsg','Écris le nom du film ou de la série.','err');
  const secs=extractSections($('linksIn').value);if(!secs.length)return;
+ const img=clean($('pImg').value);if(!okImg(img))return setMsg('addMsg','Affiche obligatoire : choisis un résultat ou colle un lien d’image (https://…).','err');
+ sel.poster=img;
  try{
   if((SB.sel?SB.selType:$('mType').value)==='tv'){
    if(!SB.series)throw new Error('Charge d’abord la playlist séries.');
@@ -787,7 +844,7 @@ ACT.addLinks=async()=>{
     serie=(!SB.sel&&typed&&groups.find(g=>nc(g.name)===nc(typed)))||groups[+$('sTarget').value];
     if(!serie)throw new Error('Choisis une série repère ou écris le nom d’une nouvelle série.');
    }
-   serie.groups=serie.groups||[];
+   if(!serie.groups)serie.groups=serie.seasons||[];delete serie.seasons;
    setMsg('addMsg','Récupération des affiches de saison…');
    const defSeason=+$('sNum').value||1,epStart=+$('epStart').value||1,imgs={};
    for(const sec of secs){const sn=sec.season||defSeason;if(!(sn in imgs))imgs[sn]=sel.id?await seasonImg(sel.id,sn,sel.poster):sel.poster}
@@ -796,14 +853,14 @@ ACT.addLinks=async()=>{
     const sn=sec.season||defSeason,img=imgs[sn];
     let season=serie.groups.find(g=>numOf(g.name)===sn);
     if(!season){season={name:'Saison '+sn,image:img,stations:[]};serie.groups.push(season)}
-    season.image=img;season.stations=season.stations||[];
+    season.image=img;season.stations=season.stations||season.episodes||[];delete season.episodes;
     let ep=sec.season?1:epStart;
     sec.links.forEach(u=>{season.stations.push({name:'Épisode '+ep,image:img,url:fixUrl(u)});ep++;added++});
    }
    setMsg('addMsg',`${added} lien(s) ajouté(s) à « ${sel.title} ».`,'ok');
   }else{
    if(!SB.films)throw new Error('Charge d’abord la playlist films.');
-   const cat=clean($('mCat').value)||'HD | Films',where=$('mPos').value;
+   const cat=clean($('mCat').value).replace(/"/g,"'")||'HD | Films',where=$('mPos').value;
    const items=extractUrls($('linksIn').value).map(u=>({meta:`#EXTINF:-1 tvg-logo="${sel.poster}" group-title="${cat}"`,title:sel.title,url:fixUrl(u)}));
    SB.films.items.splice(insertIdx(SB.films.items,filmCat,cat,where),0,...items);
    setMsg('addMsg',`${items.length} lien(s) ajouté(s) pour « ${sel.title} » dans « ${cat} ».`,'ok');
@@ -821,7 +878,21 @@ function renderEntries(){
 ACT.showList=d=>{SB.listW=d.w;renderEntries()};
 ACT.delS=d=>{const g=SB.series.groups[+d.i];if(!g||!confirm(`Supprimer la série « ${g.name} » et toutes ses saisons ?`))return;SB.series.groups.splice(+d.i,1);renderB();renderEntries()};
 ACT.delF=d=>{if(!confirm(`Supprimer le film « ${d.t} » et toutes ses sources ?`))return;SB.films.items=SB.films.items.filter(x=>x.title!==d.t);renderB();renderEntries()};
-ACT.testKey=async()=>{SB.key=$('tmdbKey').value;try{await tmdb('/configuration');setMsg('keyMsg','Clé valide.','ok')}catch(e){setMsg('keyMsg',e.message,'err')}};
+const KEYSTORE='popnight_tmdb';
+function gate(){
+ const film=['add','rep','range'].includes(SB.p),locked=film&&!SB.keyOk;
+ $('keyGate').classList.toggle('hidden',!locked);$('keyChange').classList.toggle('hidden',!film||locked);
+ document.querySelectorAll('.pane[data-grp="B"]').forEach(x=>x.classList.toggle('hidden',x.dataset.p!==SB.p||locked))}
+ACT.testKey=async()=>{
+ const k=clean($('tmdbKey').value);if(!k)return setMsg('keyMsg','Écris ta clé.','err');
+ SB.key=k;setMsg('keyMsg','Vérification…');
+ try{await tmdb('/configuration')}
+ catch(e){if(/40[13]/.test(e.message)){SB.key='';return setMsg('keyMsg','Clé refusée par TMDB. Vérifie-la.','err')}
+  /* pas d'internet : on accepte, la clé sera vérifiée à la première recherche */}
+ SB.keyOk=true;try{localStorage.setItem(KEYSTORE,k)}catch(e){}
+ setMsg('keyMsg','');gate();renderB()};
+ACT.keyReset=()=>{SB.keyOk=false;SB.key='';$('tmdbKey').value='';try{localStorage.removeItem(KEYSTORE)}catch(e){}gate()};
+$('tmdbKey').addEventListener('keydown',e=>{if(e.key==='Enter')ACT.testKey()});
 
 /* ----- remplacement de liens ----- */
 function repOpts(){
@@ -844,63 +915,18 @@ ACT.rApply=()=>{
  const t=repTargets();
  if(!t.length)return setMsg('rMsg','Aucun ancien lien pour cette sélection.','err');
  const n=Math.min(t.length,urls.length);
- for(let i=0;i<n;i++)t[i].url=fixUrl(urls[i]);
+ for(let i=0;i<n;i++){const u=fixUrl(urls[i]);if(t[i].link!==undefined)t[i].link=u;if(t[i].url!==undefined||t[i].link===undefined)t[i].url=u}
  setMsg('rMsg',`${n} lien(s) remplacé(s). ${t.length-n} ancien(s) non modifié(s). Rien n’a été supprimé.`,'ok');
  $('rLinks').value='';renderB()};
 
-/* ----- affiches ----- */
-function postOpts(){
- const k=$('pKind').value,o=[];
- if(k==='movie'){const s=new Set();(SB.films?.items||[]).forEach(x=>{if(x.title&&!s.has(x.title)){s.add(x.title);o.push({v:'m|'+x.title,l:x.title})}})}
- else{(SB.series?.groups||[]).forEach((g,i)=>{o.push({v:'s|'+i,l:'Série · '+(g.name||'Sans nom')});(g.groups||g.seasons||[]).forEach((s,j)=>o.push({v:`s|${i}|${j}`,l:'    '+(s.name||'Saison '+(j+1))}))})}
- return o}
-function currentPoster(v){
- const p=v.split('|');
- if(p[0]==='m'){const it=(SB.films?.items||[]).find(x=>x.title===p.slice(1).join('|'));return((it?.meta||'').match(/tvg-logo="([^"]*)"/i)||[])[1]||'aucune'}
- const g=SB.series.groups[+p[1]];if(p.length===2)return g.image||'aucune';
- const s=(g.groups||g.seasons||[])[+p[2]];return s?.image||'aucune'}
-function rPost(){
- setOpts($('pTarget'),postOpts());
- const v=$('pTarget').value;
- $('pInfo').textContent=v?'Affiche actuelle : '+currentPoster(v):'Charge le fichier correspondant.'}
-$('pKind').onchange=rPost;
-$('pTarget').addEventListener('change',()=>{
- const p=$('pTarget').value.split('|');let t='';
- if(p[0]==='m')t=p.slice(1).join('|');
- else{const g=SB.series.groups[+p[1]];const s=p.length>2?(g.groups||g.seasons||[])[+p[2]]:null;t=(g.name||'')+(s?' '+(s.name||''):'')}
- $('pSearch').value=t;rPost()});
-ACT.pSearch=async()=>{
- const q=clean($('pSearch').value);if(!q)return setMsg('pMsg','Saisis un titre.','err');
- try{
-  setMsg('pMsg','Recherche…');
-  const d=await tmdb('/search/'+($('pKind').value==='movie'?'movie':'tv'),{query:q,language:'fr-FR'});
-  SB.pHits=(d.results||[]).slice(0,10);
-  $('pResults').innerHTML=SB.pHits.map((r,i)=>resultRow(r,i,'pApply','Appliquer')).join('')||'<p class="hint">Aucun résultat.</p>';
-  setMsg('pMsg','Choisis le bon résultat.','ok');
- }catch(e){setMsg('pMsg',e.message,'err')}};
-ACT.pApply=async d=>{
- const hit=SB.pHits[+d.i];if(!hit)return;
- const img=poster(hit.poster_path);
- if(!img)return setMsg('pMsg','TMDB ne fournit pas d’affiche pour ce résultat.','err');
- const p=$('pTarget').value.split('|');
- try{
-  if(p[0]==='m'){const t=p.slice(1).join('|');SB.films.items.filter(x=>x.title===t).forEach(x=>{x.meta=x.meta.replace(/tvg-logo="[^"]*"/i,'').trim()+` tvg-logo="${img}"`})}
-  else{
-   const g=SB.series.groups[+p[1]];
-   if(p.length===2){
-    g.image=img;
-    for(const s of (g.groups||g.seasons||[])){const si=await seasonImg(hit.id,numOf(s.name),img);s.image=si;(s.stations||[]).forEach(ep=>{ep.image=si})}
-   }else{
-    const s=(g.groups||g.seasons||[])[+p[2]];const si=await seasonImg(hit.id,numOf(s.name),img);
-    s.image=si;(s.stations||[]).forEach(ep=>{ep.image=si});
-   }
-  }
-  setMsg('pMsg','Affiche appliquée dans la playlist.','ok');renderB();
- }catch(e){setMsg('pMsg',e.message,'err')}};
-
 /* ----- contrôle et correction des playlists ----- */
+const logoOf=x=>((x.meta||'').match(/tvg-logo="([^"]*)"/i)||[])[1]||'';
 function auditB(){
- const F=[],add=(f,lv,m,fix)=>F.push({f,lv,m,fix});
+ const F=[],add=(f,lv,m,fix,img)=>F.push({f,lv,m,fix,img});
+ const seenP=new Set();
+ (SB.films?.items||[]).forEach(x=>{if(logoOf(x)||seenP.has(x.title))return;seenP.add(x.title);
+  add(SB.fName,'err',`Film « ${x.title} » : affiche manquante`,null,{kind:'movie',title:x.title,set:u=>SB.films.items.filter(y=>y.title===x.title&&!logoOf(y)).forEach(y=>{y.meta=y.meta.replace(/\s*tvg-logo="[^"]*"/i,'')+` tvg-logo="${u}"`})})});
+ (SB.series?.groups||[]).forEach(g=>{if(!g.image)add(SB.sName,'err',`Série « ${g.name} » : affiche manquante`,null,{kind:'tv',title:g.name,set:u=>{g.image=u;stations(g).forEach(e=>{if(!e.image)e.image=u});(g.groups||g.seasons||[]).forEach(z=>{if(!z.image)z.image=u})}})});
  if(SB.films)SB.films.items.forEach((it,i)=>{
   const w=`Film ${i+1} « ${it.title||'sans titre'} »`;
   if(!clean(it.title))add(SB.fName,'warn',`${w} : titre manquant`,()=>{it.title='Élément '+(i+1)});
@@ -926,27 +952,38 @@ function auditB(){
     else if(!/^https?:\/\//i.test(u))add(SB.sName,'err',`${sl} : lien non HTTP(S) (épisode ${k+1})`);
     else if(uqFix(u)!==u)add(SB.sName,'warn',`${sl} : lien uqload à mettre en /embed- (épisode ${k+1})`,()=>{if(ep.url)ep.url=uqFix(ep.url);if(ep.link)ep.link=uqFix(ep.link)});
     if(!clean(ep?.name))add(SB.sName,'warn',`${sl} : nom d’épisode manquant`,()=>{ep.name='Épisode '+(k+1)})})})});
+
  return F}
 function renderAudit(){
  const F=SB.audit||[],fx=F.filter(f=>f.fix).length;
- $('auditSum').textContent=F.length?`${F.length} point(s) · ${fx} corrigeable(s) automatiquement · ${F.length-fx} à vérifier à la main.`:'Clique sur ANALYSER.';
- $('auditList').innerHTML=F.map(f=>`<div class="item"><span class="t">${esc(f.m)}</span><span class="tag">${f.fix?'corrigeable':'à vérifier'}</span></div>`).join('')}
-ACT.bAudit=()=>{SB.audit=auditB();renderAudit()};
+ $('auditSum').textContent=F.length?`${F.length} point(s) · ${fx} corrigeable(s) automatiquement · ${F.length-fx} à vérifier à la main.`:SB.audited?'✅ Aucun problème trouvé.':'Touche « Analyser ».';
+ $('auditList').innerHTML=F.map((f,i)=>`<div class="item"><span class="t">${esc(f.m)}</span>${f.img?`<button data-act="addImg" data-i="${i}">🖼 Ajouter l’affiche</button>`:`<span class="tag">${f.fix?'corrigeable':'à vérifier'}</span>`}</div>`).join('')}
+ACT.addImg=async d=>{const f=SB.audit[+d.i];if(!f||!f.img)return;let found='';
+ if(SB.key.trim())try{const r=await tmdb('/search/'+f.img.kind,{query:f.img.title,language:'fr-FR'});found=poster((r.results||[])[0]?.poster_path)}catch(e){}
+ const u=clean(prompt(found?`Affiche trouvée pour « ${f.img.title} ». Valide, ou colle un autre lien :`:`Colle le lien de l’affiche de « ${f.img.title} » :`,found)||'');
+ if(!u)return;if(!okImg(u))return setMsg('repMsg','Ce n’est pas un lien d’image valide.','err');
+ const s=bState();BH.push(s);f.img.set(u);SB.audit=auditB();renderAudit();setMsg('repMsg','✅ Affiche ajoutée.','ok')};
+ACT.bAudit=()=>{SB.audited=true;SB.audit=auditB();renderAudit()};
 /* fichiers de sortie : les liens uqload sont toujours remis en /embed-xxxx.html */
 function seriesOut(){const c=JSON.parse(JSON.stringify(SB.series));stations(c).forEach(s=>{if(s.url)s.url=uqFix(s.url);if(s.link)s.link=uqFix(s.link)});return JSON.stringify(c,null,2)}
 function outFiles(){const o=[];
  if(SB.series)o.push({k:'series',name:SB.sName,content:seriesOut(),type:'application/json'});
  if(SB.films)o.push({k:'films',name:SB.fName,content:serializeM3U(SB.films),type:'audio/x-mpegurl'});
+ TV.lists.forEach((l,i)=>o.push({k:'tv',i,list:l,name:/\.m3u8?$/i.test(l.name)?l.name:l.name+'.m3u',content:tvText(l.d),type:'audio/x-mpegurl'}));
  return o}
 async function doCopy(msgId,prefix=''){
  const f=outFiles();if(!f.length)return setMsg(msgId,'Charge d’abord une playlist.','err');
- const x=f.find(a=>a.k===$('outWhich').value)||f[0];
+ const w=$('outWhich').value,x=f.find(a=>a.k===w&&(w!=='tv'||a.i===TV.cur));
+ if(!x)return setMsg(msgId,'Cette liste n’est pas ouverte : choisis-en une autre dans « Copier : … ».','err');
  const ok=await copyText(x.content);
+ if(ok)markSaved([x]);
  setMsg(msgId,ok?`${prefix}📋 ${x.name} copié en entier (${x.content.length.toLocaleString('fr')} caractères). Colle-le où tu veux.`:'Copie impossible ici : utilise le téléchargement.',ok?'ok':'err')}
-function repairB(){const F=auditB();let n=0;F.forEach(f=>{if(f.fix){try{f.fix();n++}catch(e){}}});SB.audit=auditB();return n}
+function saveFiles(f){f.forEach((x,i)=>setTimeout(()=>download(x.name,x.content,x.type),i*400));markSaved(f)}
+function markSaved(f){f.forEach(x=>{if(x.k==='tv')x.list.base=x.content;else bBase[x.k==='series'?'tv':'movie']=x.content});tvKeep()}
+function repairB(){const F=auditB();let n=0;F.forEach(f=>{if(f.fix){try{f.fix();n++}catch(e){}}});SB.audit=auditB();tvKeep();return n}
 ACT.bRepair=()=>{
  const n=repairB(),f=outFiles();
- f.forEach(x=>download(x.name,x.content,x.type));
+ saveFiles(f);
  setMsg('repMsg',(n?`${n} correction(s) appliquée(s). `:'Rien à corriger automatiquement. ')+`${f.length} fichier(s) téléchargé(s).`,f.length?'ok':'err');
  renderB()};
 ACT.bRepairCopy=async()=>{
@@ -1035,7 +1072,7 @@ ACT.rGo=()=>{
 /* ----- téléchargement ----- */
 ACT.genB=()=>{
  const n=[];
- outFiles().forEach(x=>{download(x.name,x.content,x.type);n.push(x.name)});
+ const f=outFiles();saveFiles(f);f.forEach(x=>n.push(x.name));
  setMsg('genMsg',n.length?`${n.length} fichier(s) téléchargé(s). Les originaux ne sont pas écrasés.`:'Charge d’abord une playlist.',n.length?'ok':'err')};
 
 /* ===================== DÉMARRAGE ===================== */
@@ -1047,7 +1084,7 @@ function renderQCount(){const n=SB.queue.reduce((a,q)=>a+extractUrls(q.links).le
 function renderQueue(){
  const mv=$('mType').value==='movie';
  $('qCard').classList.toggle('hidden',!(mv||SB.queue.length));
- $('qList').innerHTML=SB.queue.map((q,i)=>`<div class="card" style="margin-bottom:8px"><div class="row">${q.poster?`<img class="poster" src="${esc(q.poster)}" alt="">`:'<div class="poster"></div>'}<b class="grow">${esc(q.title)}</b></div><div class="field" style="margin-top:8px"><label>Liens (texte libre accepté)</label><textarea data-q="${i}" data-f="links" rows="3">${esc(q.links)}</textarea></div><div class="grid2" style="margin-top:8px"><div class="field"><label>Catégorie</label><input data-q="${i}" data-f="cat" list="catDL" value="${esc(q.cat)}"></div><div class="field"><label>Position</label><select data-q="${i}" data-f="pos">${[['top','Premier rang'],['middle','Milieu'],['bottom','Fin']].map(([v,l])=>`<option value="${v}" ${q.pos===v?'selected':''}>${l}</option>`).join('')}</select></div></div><div class="field" style="margin-top:8px"><label>Rang dans la catégorie (1, 2, 5… vide = selon Position)</label><input type="number" min="1" data-q="${i}" data-f="rank" value="${esc(q.rank||'')}"></div><div class="row" style="margin-top:8px"><button data-act="qUp" data-i="${i}">▲</button><button data-act="qDown" data-i="${i}">▼</button><button class="btn d" data-act="qDel" data-i="${i}">Retirer</button></div></div>`).join('')||'<p class="hint">La file est vide. Écris des titres ci-dessus puis clique sur Rechercher.</p>';
+ $('qList').innerHTML=SB.queue.map((q,i)=>`<div class="card" style="margin-bottom:8px"><div class="row">${q.poster?`<img class="poster" src="${esc(q.poster)}" alt="">`:'<div class="poster"></div>'}<b class="grow">${esc(q.title)}</b></div><div class="field" style="margin-top:8px"><label>Affiche (obligatoire)</label><input data-q="${i}" data-f="poster" value="${esc(q.poster)}" placeholder="https://…image.jpg"></div><div class="field" style="margin-top:8px"><label>Liens (texte libre accepté)</label><textarea data-q="${i}" data-f="links" rows="3">${esc(q.links)}</textarea></div><div class="grid2" style="margin-top:8px"><div class="field"><label>Catégorie</label><input data-q="${i}" data-f="cat" list="catDL" value="${esc(q.cat)}"></div><div class="field"><label>Position</label><select data-q="${i}" data-f="pos">${[['top','Premier rang'],['middle','Milieu'],['bottom','Fin']].map(([v,l])=>`<option value="${v}" ${q.pos===v?'selected':''}>${l}</option>`).join('')}</select></div></div><div class="field" style="margin-top:8px"><label>Rang dans la catégorie (1, 2, 5… vide = selon Position)</label><input type="number" min="1" data-q="${i}" data-f="rank" value="${esc(q.rank||'')}"></div><div class="row" style="margin-top:8px"><button data-act="qUp" data-i="${i}">▲</button><button data-act="qDown" data-i="${i}">▼</button><button class="btn d" data-act="qDel" data-i="${i}">Retirer</button></div></div>`).join('')||'<p class="hint">La file est vide. Écris des titres ci-dessus puis clique sur Rechercher.</p>';
  renderQCount();
 }
 $('qList').addEventListener('input',e=>{const t=e.target,i=+t.dataset.q;if(isNaN(i)||!SB.queue[i])return;SB.queue[i][t.dataset.f]=t.value;renderQCount()});
@@ -1080,14 +1117,14 @@ ACT.qAdd=()=>{
  let added=0;const keep=[];
  SB.queue.forEach(q=>{
   const urls=extractUrls(q.links);
-  if(!urls.length){keep.push(q);return}
-  const cat=clean(q.cat)||'HD | Films';
+  if(!urls.length||!okImg(clean(q.poster))){keep.push(q);return}
+  const cat=clean(q.cat).replace(/"/g,"'")||'HD | Films';
   const items=urls.map(u=>({meta:`#EXTINF:-1 tvg-logo="${q.poster||''}" group-title="${cat}"`,title:q.title,url:fixUrl(u)}));
   const at=insertRank(SB.films.items,cat,q.rank);
   SB.films.items.splice(at!==null?at:insertIdx(SB.films.items,filmCat,cat,q.pos),0,...items);
   added+=items.length});
  SB.queue=keep;
- setMsg('qMsg',added?`${added} lien(s) ajouté(s). ${keep.length?keep.length+' film(s) restent dans la file (sans lien).':'File vidée.'}`:'Aucun lien à ajouter.',added?'ok':'err');
+ setMsg('qMsg',added?`${added} lien(s) ajouté(s). ${keep.length?keep.length+' film(s) restent dans la file (lien ou affiche manquant).':'File vidée.'}`:'Rien ajouté : il faut au moins un lien et une affiche.',added?'ok':'err');
  renderQueue();renderB();renderEntries()};
 $('mType').onchange=()=>{
  const mv=$('mType').value==='movie';
@@ -1098,12 +1135,243 @@ addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{
  e.preventDefault();
  const fs=[...(e.dataTransfer?.files||[])];if(!fs.length)return;
+ if(!$('B').classList.contains('hidden')){
+  const tv=[];fs.forEach(f=>{if(/\.(w3u|json)$/i.test(f.name))loadB(f,'tv');else if(SB.p==='tv'||/(^|[^a-z])tv([^a-z]|$)/i.test(f.name))tv.push(f);else loadB(f,'movie')});
+  if(tv.length)tvOpenFiles(tv);return}
  const h=fs.find(f=>/\.html?$/i.test(f.name));
  if(h)openIndex(h);
  const rest=fs.filter(f=>f!==h);
  if(rest.length){sec('A');importFiles(rest)}});
 sec('A');
 sub('A','films');
-sub('B','add');
+try{SB.key=localStorage.getItem('popnight_tmdb')||'';SB.keyOk=!!SB.key}catch(e){}
+const subBase=sub;sub=(g,p)=>{subBase(g,p);if(g==='B')gate()};
+sub('B','tv');
+</script>
+<script>
+/* ===================== CHAÎNES TV (.m3u) — plusieurs listes possibles ===================== */
+const TV={lists:[],cur:0,edit:null,seq:0,max:100,
+ get L(){return this.lists[this.cur]},get d(){return this.L?this.L.d:null},get name(){return this.L?this.L.name:''},get hist(){return this.L?this.L.hist:[]}};
+const TVKEY='popnight_tv_v2';
+/* Chaque chaîne garde ses lignes d'origine (#EXTVLCOPT comprises) : rien n'est perdu à l'enregistrement. */
+function tvParse(txt){
+ const eol=txt.includes('\r\n')?'\r\n':'\n',L=txt.replace(/^\uFEFF/,'').split(/\r?\n/);
+ while(L.length&&!L[L.length-1].trim())L.pop();
+ const head=[],ch=[];let cur=null;
+ for(const l of L){
+  const t=l.trim();
+  if(t.startsWith('#EXTINF:')){const c=commaAt(t);cur={id:++TV.seq,meta:c<0?t:t.slice(0,c),name:c<0?'Sans nom':t.slice(c+1).trim(),url:'',pre:[],post:[]};ch.push(cur)}
+  else if(!cur)head.push(l);
+  else if(!cur.url&&t&&!t.startsWith('#'))cur.url=t;
+  else (cur.url?cur.post:cur.pre).push(l)}
+ if(!head.some(l=>l.startsWith('#EXTM3U')))head.unshift('#EXTM3U');
+ return{head,ch,eol}}
+const tvText=(d=TV.d)=>[...d.head,...d.ch.flatMap(c=>[c.meta+','+c.name,...c.pre,...(c.url?[c.url]:[]),...c.post])].join(d.eol)+d.eol;
+const tvAttr=(c,k)=>(c.meta.match(new RegExp(k+'="([^"]*)"'))||[])[1]||'';
+function tvSet(c,k,v){v=String(v).replace(/"/g,"'");const re=new RegExp(k+'="[^"]*"');c.meta=re.test(c.meta)?c.meta.replace(re,()=>`${k}="${v}"`):`${c.meta} ${k}="${v}"`}
+const tvCat=c=>tvAttr(c,'group-title')||'Sans catégorie';
+const tvCatList=()=>[...new Set(TV.d.ch.map(tvCat))];
+const tvFind=id=>TV.d.ch.find(c=>c.id===+id);
+const tvLink=u=>/^(https?|rtmp|rtsp):\/\/\S+$/i.test(u);
+const tvDirty=()=>TV.lists.some(l=>!l.demo&&tvText(l.d)!==l.base);
+function tvKeep(){try{localStorage.setItem(TVKEY,JSON.stringify(TV.lists.filter(l=>!l.demo).map(l=>({name:l.name,text:tvText(l.d),base:l.base}))))}catch(e){}}
+function tvSaved(){try{return JSON.parse(localStorage.getItem(TVKEY))||[]}catch(e){return[]}}
+function tvAudit(add){TV.lists.forEach(l=>{const seen=new Map(),exact=new Set();l.d.ch.forEach(c=>{
+  const k=c.name+'\n'+c.url,drop=()=>{l.d.ch=l.d.ch.filter(x=>x!==c)};
+  if(!c.url)add(l.name,'err',c.name+' : pas de lien',drop);
+  else if(exact.has(k))add(l.name,'warn',c.name+' : chaîne en double',drop);
+  else if(!tvLink(c.url))add(l.name,'err',c.name+' : lien invalide');
+  else if(seen.has(c.url))add(l.name,'warn',c.name+' : même lien que « '+seen.get(c.url)+' »');
+  exact.add(k);if(!seen.has(c.url))seen.set(c.url,c.name)})})}
+function tvOpen(text,name,opt={}){
+ const d=tvParse(text),now=tvText(d);
+ let i=TV.lists.findIndex(l=>l.name===name&&tvText(l.d)===now);
+ if(i<0){let n=name,k=2;while(TV.lists.some(l=>l.name===n))n=name.replace(/(\.[^.]*)?$/,x=>` (${k++})${x}`);
+  i=TV.lists.push({d,name:n,hist:[],base:opt.base||now,demo:!!opt.demo})-1}
+ TV.cur=i;TV.edit=null;TV.max=100;$('tvQ').value='';$('tvCatF').value=''}
+function tvShow(){$('outWhich').value='tv';tvKeep();sub('B','tv')}
+async function tvOpenFiles(files){
+ let ok=0;const bad=[];
+ for(const f of [...files]){try{const t=await f.text();if(!/#EXTINF:/.test(t))throw 0;tvOpen(t,f.name);ok++}catch(e){bad.push(f.name)}}
+ if(ok)tvShow();
+ setMsg('bLoad',(ok?`✅ ${ok} liste(s) ouverte(s). `:'')+(bad.length?`❌ Pas de chaîne dans : ${bad.join(', ')}`:''),bad.length?'err':'ok')}
+function tvInsert(n){const cat=tvCat(n),L=TV.d.ch;let at=-1;L.forEach((c,i)=>{if(tvCat(c)===cat)at=i});L.splice(at<0?L.length:at+1,0,n)}
+function tvMake(name,url,cat,logo){
+ const c={id:++TV.seq,meta:'#EXTINF:-1',name:clean(name),url:clean(url),pre:[],post:[]};
+ tvSet(c,'tvg-name',c.name);if(logo)tvSet(c,'tvg-logo',clean(logo));tvSet(c,'group-title',clean(cat)||'Sans catégorie');return c}
+function tvRow(c){
+ if(TV.edit===c.id)return `<div class="item"><div class="tvform">
+  <label>Nom<input id="eN" value="${esc(c.name)}"></label><label>Lien<input id="eU" value="${esc(c.url)}"></label>
+  <label>Catégorie<input id="eC" list="tvCats" value="${esc(tvCat(c))}"></label><label>Logo<input id="eL" value="${esc(tvAttr(c,'tvg-logo'))}"></label>
+  <div class="row"><button class="btn p" data-act="tvOk" data-i="${c.id}">✔ Valider</button><button data-act="tvCancel">Fermer</button></div></div></div>`;
+ const logo=tvAttr(c,'tvg-logo');
+ return `<div class="item">${logo?`<img class="logoc" loading="lazy" src="${esc(logo)}" alt="" onerror="this.style.visibility='hidden'">`:'<div class="logoc"></div>'}<span class="t"><b>${esc(c.name)}</b><small>${esc(c.url||'⚠️ pas de lien')}</small></span><button data-act="tvPlay" data-i="${c.id}" title="Tester le lien">▶</button><button data-act="tvEdit" data-i="${c.id}" title="Modifier">✏️</button><button data-act="tvMove" data-i="${c.id}" data-d="-1" title="Monter">▲</button><button data-act="tvMove" data-i="${c.id}" data-d="1" title="Descendre">▼</button><button class="btn d" data-act="tvDel" data-i="${c.id}" title="Retirer">✕</button></div>`}
+function tvRender(){
+ const n=TV.lists.length;
+ $('tvResume').classList.toggle('hidden',!!n||!tvSaved().length);
+ $('tvEmpty').classList.toggle('hidden',!!n);$('tvWork').classList.toggle('hidden',!n);
+ $('tvDrop').classList.toggle('done',!!n);
+ $('tvSt').textContent=n?`✅ ${n} liste(s)`:'Aucun fichier';
+ if(!n)return;
+ $('tvSel').innerHTML=TV.lists.map((l,i)=>`<option value="${i}">${esc(l.name)} (${l.d.ch.length})</option>`).join('');$('tvSel').value=TV.cur;
+ $('tvUndo').disabled=!TV.hist.length;
+ const cats=tvCatList();
+ $('tvCats').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+ setOpts($('tvCatF'),[{v:'',l:'Toutes les catégories'},...cats.map(c=>({v:c,l:c}))]);
+ const f=$('tvCatF').value,q=norm($('tvQ').value),raw=clean($('tvQ').value).toLowerCase();
+ const show=c=>(!f||tvCat(c)===f)&&(!raw||c.name.toLowerCase().includes(raw)||(q&&norm(c.name).includes(q)));
+ /* on n'affiche que TV.max chaînes à la fois : la page reste rapide même avec de très grosses listes */
+ const groups=new Map(cats.map(c=>[c,[]]));let total=0;
+ TV.d.ch.forEach(c=>{if(show(c)){groups.get(tvCat(c)).push(c);total++}});
+ let left=TV.max,h='';
+ cats.forEach((cat,i)=>{const all=groups.get(cat);if(!all.length||left<=0)return;const mine=all.slice(0,left);left-=mine.length;
+  h+=`<div class="cathead"><span>${esc(cat)} <span class="tag">${all.length}</span></span><button data-act="tvCatMv" data-i="${i}" data-d="-1">▲</button><button data-act="tvCatMv" data-i="${i}" data-d="1">▼</button><button data-act="tvCatRen" data-i="${i}">✏️</button></div>`+mine.map(tvRow).join('')});
+ if(total>TV.max)h+=`<button class="btn p" style="width:100%;margin-top:8px" data-act="tvMore">Afficher plus (${total-TV.max} restantes)</button>`;
+ $('tvBox').innerHTML=h||'<p class="hint">Aucune chaîne.</p>'}
+function tvChange(fn){TV.hist.push(JSON.stringify(TV.d));if(TV.hist.length>15)TV.hist.shift();fn();tvKeep();tvRender()}
+
+ACT.tvMore=()=>{TV.max+=200;tvRender()};
+ACT.tvDemo=()=>{tvOpen(['#EXTM3U',
+ '#EXTINF:-1 group-title="Généralistes",Chaîne Exemple 1','https://exemple.com/chaine1.m3u8',
+ '#EXTINF:-1 group-title="Sport",Sport Exemple','https://exemple.com/sport.m3u8',
+ '#EXTINF:-1 group-title="Jeunesse",Dessins Exemple','https://exemple.com/dessins.m3u8'].join('\n'),'exemple.m3u',{demo:true});tvShow()};
+ACT.tvResume=()=>{const s=tvSaved();if(!s.length)return;s.forEach(l=>tvOpen(l.text,l.name,{base:l.base}));tvShow()};
+ACT.tvClose=()=>{const l=TV.L;if(!l.demo&&tvText(l.d)!==l.base&&!confirm(`« ${l.name} » a des changements non enregistrés. Fermer quand même ?`))return;
+ TV.lists.splice(TV.cur,1);TV.cur=0;TV.edit=null;tvKeep();tvRender()};
+ACT.tvUndo=()=>{const h=TV.hist.pop();if(!h)return;TV.L.d=JSON.parse(h);TV.edit=null;tvKeep();tvRender();setMsg('tvMsg','↶ Annulé.','ok')};
+ACT.tvDel=d=>{const c=tvFind(d.i);tvChange(()=>{TV.d.ch=TV.d.ch.filter(x=>x!==c)});setMsg('tvMsg',`« ${c.name} » retirée. ↶ Annuler pour la remettre.`,'ok')};
+ACT.tvEdit=d=>{TV.edit=+d.i;tvRender()};
+ACT.tvCancel=()=>{TV.edit=null;tvRender()};
+ACT.tvOk=d=>{const c=tvFind(d.i),n=clean($('eN').value),u=clean($('eU').value),cat=clean($('eC').value)||'Sans catégorie',logo=clean($('eL').value);
+ if(!n)return alert('Écris un nom.');
+ if(u&&!tvLink(u))return alert('Le lien doit commencer par http:// ou https:// et ne pas contenir d’espace.');
+ tvChange(()=>{const moved=cat!==tvCat(c);
+  if(n!==c.name){c.name=n;tvSet(c,'tvg-name',n)}
+  c.url=u;if(logo!==tvAttr(c,'tvg-logo'))tvSet(c,'tvg-logo',logo);
+  if(moved){tvSet(c,'group-title',cat);TV.d.ch.splice(TV.d.ch.indexOf(c),1);tvInsert(c)}
+  TV.edit=null})};
+ACT.tvMove=d=>{const c=tvFind(d.i),same=TV.d.ch.filter(x=>tvCat(x)===tvCat(c)),o=same[same.indexOf(c)+ +d.d];if(!o)return;
+ tvChange(()=>{const i=TV.d.ch.indexOf(c),j=TV.d.ch.indexOf(o);[TV.d.ch[i],TV.d.ch[j]]=[o,c]})};
+ACT.tvCatMv=d=>{const cats=tvCatList(),i=+d.i,j=i+ +d.d;if(j<0||j>=cats.length)return;[cats[i],cats[j]]=[cats[j],cats[i]];
+ tvChange(()=>{TV.d.ch=cats.flatMap(k=>TV.d.ch.filter(c=>tvCat(c)===k))})};
+ACT.tvCatRen=d=>{const old=tvCatList()[+d.i],v=clean(prompt('Nouveau nom de la catégorie',old)||'').replace(/"/g,"'");if(!v||v===old)return;
+ const sel=$('tvCatF').value===old;
+ tvChange(()=>TV.d.ch.filter(c=>tvCat(c)===old).forEach(c=>tvSet(c,'group-title',v)));
+ if(sel){$('tvCatF').value=v;tvRender()}};
+ACT.tvPlay=d=>{const c=tvFind(d.i);if(!tvLink(c.url))return alert('Cette chaîne n’a pas de lien valide.');window.open(c.url,'_blank','noopener')};
+ACT.tvAdd=()=>{const n=clean($('tvN').value),u=clean($('tvU').value);
+ if(!n)return setMsg('tvAddMsg','Écris le nom de la chaîne.','err');
+ if(!tvLink(u))return setMsg('tvAddMsg','Le lien doit commencer par http:// ou https:// et ne pas contenir d’espace.','err');
+ tvChange(()=>tvInsert(tvMake(n,u,$('tvC').value,$('tvL').value)));
+ ['tvN','tvU','tvL'].forEach(i=>$(i).value='');setMsg('tvAddMsg',`✅ « ${n} » ajoutée.`,'ok')};
+ACT.tvAddMany=()=>{
+ const t=$('tvMany').value;let list=[];
+ if(/#EXTINF:/.test(t))list=tvParse(t).ch;
+ else for(const l of t.split(/\r?\n/)){const m=l.match(/^(.*?)[\s;|]*((?:https?|rtmp|rtsp):\/\/\S+)\s*$/i);if(m&&clean(m[1]))list.push(tvMake(m[1],m[2],'',''))}
+ if(!list.length)return setMsg('tvManyMsg','Rien trouvé. Une chaîne par ligne : Nom https://lien','err');
+ let add=0,upd=0,same=0;
+ tvChange(()=>{const exact=new Set(TV.d.ch.map(c=>c.name+'\n'+c.url)),byName=new Map();
+  TV.d.ch.forEach(c=>{const k=c.name.toLowerCase();if(!byName.has(k))byName.set(k,c)});
+  list.forEach(n=>{const k=n.name+'\n'+n.url,nm=n.name.toLowerCase();
+   if(exact.has(k)){same++;return}
+   const old=$('tvUpd').checked&&byName.get(nm);exact.add(k);
+   if(old&&n.url){byName.delete(nm);old.url=n.url;upd++}else{tvInsert(n);add++}})});
+ $('tvMany').value='';setMsg('tvManyMsg',`✅ ${add} ajoutée(s), ${upd} lien(s) remplacé(s), ${same} déjà présente(s).`,'ok')};
+$('tvFile').onchange=e=>{tvOpenFiles(e.target.files);e.target.value=''};
+$('tvSel').onchange=()=>{TV.cur=+$('tvSel').value;TV.edit=null;TV.max=100;$('tvQ').value='';$('tvCatF').value='';tvRender()};
+$('tvQ').addEventListener('input',later(()=>{TV.max=100;tvRender()}));
+$('tvCatF').addEventListener('change',()=>{TV.max=100;tvRender()});
+tvRender();
+</script>
+<script>
+/* ===================== SÉCURITÉS : annuler, ne rien perdre, erreurs ===================== */
+const BH=[];
+const bState=()=>JSON.stringify([SB.films,SB.series]);
+const B_MUT=new Set(['delS','delF','addLinks','rApply','qAdd','rGo','rMove','rEdge','cMoveB','cRenB','rSortCat','rSortCats','rSortFilms','rSortAll','bRepair','bRepairCopy']);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||!B_MUT.has(b.dataset.act))return;
+ const s=bState();if(BH[BH.length-1]!==s){BH.push(s);if(BH.length>10)BH.shift()}},true);
+ACT.bUndo=()=>{const now=bState();let s;while((s=BH.pop())&&s===now);if(!s)return setMsg('genMsg','Rien à annuler.','err');
+ [SB.films,SB.series]=JSON.parse(s);SB.rs.clear();renderB();renderEntries();setMsg('genMsg','↶ Dernière action annulée.','ok')};
+addEventListener('beforeunload',e=>{if((A.txt&&buildIndex()!==A.base)||bDirty('tv')||bDirty('movie')||tvDirty()){e.preventDefault();e.returnValue=''}});
+function oops(){$('oops').classList.remove('hidden')}
+addEventListener('error',e=>{if(e.message)oops()});addEventListener('unhandledrejection',oops);
+</script>
+<script>
+/* ===================== VÉRIFIER LA TV : bugs + logos ===================== */
+const LOGO_API='https://iptv-org.github.io/api/';
+let logoDb=null,tvcBusy=false;
+/* clé de comparaison : ignore HD, les décalages ╶¹ʰ et la ponctuation */
+const chKey=n=>norm(String(n).replace(/╶.*$/,'').replace(/\+\s*(\d+)\s*h?\s*$/i,'').replace(/\+/g,' plus ').replace(/\b(uhd|fhd|hd|sd|4k)\b/gi,' ')).replace(/ /g,'');
+async function loadLogoDb(){
+ if(logoDb)return logoDb;
+ const get=async f=>{const r=await fetch(LOGO_API+f,{signal:AbortSignal.timeout(45000)});if(!r.ok)throw new Error(r.status);return r.json()};
+ const [chs,logos]=await Promise.all([get('channels.json'),get('logos.json')]);
+ const byId=new Map();
+ const score=l=>(l.in_use?8:0)+(!l.feed?4:0)+(/png|svg/i.test(l.format||'')?2:0);
+ logos.forEach(l=>{const o=byId.get(l.channel);if(l.url&&/^https:/i.test(l.url)&&(!o||score(l)>score(o)))byId.set(l.channel,l)});
+ const byName=new Map();
+ /* les chaînes françaises d'abord ; un nom ambigu hors de France n'est pas deviné */
+ chs.filter(c=>byId.has(c.id)).forEach(c=>[c.name,...(c.alt_names||[])].forEach(n=>{const k=chKey(n);if(!k)return;const a=byName.get(k)||[];if(!a.includes(c))a.push(c);byName.set(k,a)}));
+ return logoDb={byId,byName}}
+function findLogo(c,db){
+ const id=tvAttr(c,'tvg-id').split('@')[0];
+ if(db.byId.has(id))return db.byId.get(id).url;
+ const a=db.byName.get(chKey(c.name))||[],fr=a.filter(x=>x.country==='FR');
+ const hit=fr.length===1?fr[0]:a.length===1?a[0]:null;
+ return hit?db.byId.get(hit.id).url:''}
+const imgOk=u=>new Promise(res=>{const i=new Image();const end=v=>{clearTimeout(t);res(v)};const t=setTimeout(()=>end(false),8000);i.referrerPolicy='no-referrer';i.onload=()=>end(true);i.onerror=()=>end(false);i.src=u});
+async function pool(list,fn){let i=0;await Promise.all(Array.from({length:8},async()=>{while(i<list.length)await fn(list[i++])}))}
+function tvBugs(l){const out=[],seenU=new Map(),exact=new Set();
+ l.d.ch.forEach(c=>{const k=c.name+'\n'+c.url;
+  if(!c.url)out.push([c,'Pas de lien',1]);
+  else if(exact.has(k))out.push([c,'Chaîne en double',1]);
+  else if(!tvLink(c.url))out.push([c,'Lien invalide',0]);
+  else if(seenU.has(c.url))out.push([c,'Même lien que « '+seenU.get(c.url)+' »',0]);
+  if(!c.name||c.name==='Sans nom')out.push([c,'Pas de nom',0]);
+  if(!tvAttr(c,'group-title'))out.push([c,'Pas de catégorie',0]);
+  exact.add(k);if(!seenU.has(c.url))seenU.set(c.url,c.name)});
+ return out}
+let tvcRep=null;
+function tvcRender(){
+ const l=TV.L;
+ $('tvcBody').classList.toggle('hidden',!l);
+ if(!l){$('tvcName').textContent='Aucune liste ouverte';return}
+ $('tvcName').textContent=`✅ ${l.name} · ${l.d.ch.length} chaîne(s)`;
+ const bugs=tvBugs(l),none=l.d.ch.filter(c=>!tvAttr(c,'tvg-logo')),fix=bugs.filter(b=>b[2]).length;
+ $('tvcSum').textContent=`${bugs.length} bug(s) · ${none.length} chaîne(s) sans logo`;
+ $('tvcFix').classList.toggle('hidden',!fix);$('tvcFix').textContent=`🛠 Retirer les ${fix} doublon(s) / chaîne(s) sans lien`;
+ $('tvcBugs').innerHTML=bugs.length?`<details><summary>Voir les bugs (${bugs.length})</summary>${bugs.slice(0,200).map(([c,m])=>`<div class="item"><span class="t"><b>${esc(c.name)}</b><br><small>${esc(m)}</small></span></div>`).join('')}</details>`:'<p class="ok">✅ Aucun bug de liste trouvé.</p>';
+ const r=tvcRep&&tvcRep.list===l?tvcRep:null;
+ $('tvcRes').innerHTML=(r&&r.done.length?`<details><summary>Logos ajoutés (${r.done.length}) — vérifie-les</summary>${r.done.map(([n,u])=>`<div class="item"><img class="logoc" loading="lazy" src="${esc(u)}" alt=""><span class="t">${esc(n)}</span></div>`).join('')}</details>`:'')+
+  (r&&none.length?`<details><summary>Logos non trouvés (${none.length}) — à mettre à la main</summary>${none.slice(0,100).map(c=>`<div class="item"><span class="t"><b>${esc(c.name)}</b></span><button data-act="tvcManual" data-i="${c.id}">🖼 Coller un logo</button></div>`).join('')}</details>`:'');
+ $('tvcCode').value=tvText(l.d)}
+ACT.tvcFix=()=>{const l=TV.L,bad=new Set(tvBugs(l).filter(b=>b[2]).map(b=>b[0]));tvChange(()=>{l.d.ch=l.d.ch.filter(c=>!bad.has(c))});tvcRender();setMsg('tvcMsg',`✅ ${bad.size} retirée(s).`,'ok')};
+ACT.tvcLogos=async()=>{
+ const l=TV.L;if(!l||tvcBusy)return;tvcBusy=true;$('tvcGo').disabled=true;
+ try{
+  setMsg('tvcMsg','Recherche de la base de logos sur internet…');
+  let db=null;try{db=await loadLogoDb()}catch(e){}
+  /* logos déjà présents dans la même liste (ex. France 2 → France 2 +1h) */
+  const own=new Map();l.d.ch.forEach(c=>{const u=tvAttr(c,'tvg-logo');if(u&&!own.has(chKey(c.name)))own.set(chKey(c.name),u)});
+  const broken=new Set();let n=0;const withLogo=l.d.ch.filter(c=>tvAttr(c,'tvg-logo'));
+  if(db)await pool(withLogo,async c=>{if(!await imgOk(tvAttr(c,'tvg-logo')))broken.add(c);setMsg('tvcMsg',`Contrôle des logos existants… ${++n}/${withLogo.length}`)});
+  broken.forEach(c=>{if(own.get(chKey(c.name))===tvAttr(c,'tvg-logo'))own.delete(chKey(c.name))});
+  const todo=l.d.ch.filter(c=>!tvAttr(c,'tvg-logo')||broken.has(c)),found=[];n=0;
+  await pool(todo,async c=>{const cand=[own.get(chKey(c.name)),db&&findLogo(c,db)].filter(Boolean);
+   for(const u of cand){if(u!==tvAttr(c,'tvg-logo')&&(!db||await imgOk(u))){found.push([c,u]);break}}
+   setMsg('tvcMsg',`Recherche des logos… ${++n}/${todo.length}`)});
+  if(!TV.lists.includes(l))return;
+  TV.cur=TV.lists.indexOf(l);
+  if(found.length)tvChange(()=>found.forEach(([c,u])=>{const x=l.d.ch.find(y=>y.id===c.id);if(x)tvSet(x,'tvg-logo',u)}));
+  tvcRep={list:l,done:found.map(([c,u])=>[c.name,u])};tvcRender();
+  setMsg('tvcMsg',(db?'':'⚠️ Base de logos en ligne inaccessible (vérifie ta connexion). ')+`${found.length} logo(s) ajouté(s)${broken.size?`, ${broken.size} logo(s) cassé(s) repéré(s)`:''}. Ta liste est prête ci-dessous.`,db?'ok':'err');
+ }finally{tvcBusy=false;$('tvcGo').disabled=false}};
+ACT.tvcManual=d=>{const c=tvFind(d.i);if(!c)return;const u=clean(prompt(`Lien du logo de « ${c.name} » :`)||'');if(!u)return;if(!okImg(u))return setMsg('tvcMsg','Ce n’est pas un lien d’image valide.','err');tvChange(()=>tvSet(c,'tvg-logo',u));tvcRender()};
+ACT.tvcSave=()=>{const l=TV.L;if(!l)return;const x={k:'tv',list:l,name:/\.m3u8?$/i.test(l.name)?l.name:l.name+'.m3u',content:tvText(l.d),type:'audio/x-mpegurl'};saveFiles([x]);setMsg('tvcOut',`✅ « ${x.name} » téléchargé.`,'ok')};
+ACT.tvcCopy=async()=>{const l=TV.L;if(!l)return;const t=tvText(l.d),ok=await copyText(t);if(ok){l.base=t;tvKeep()}setMsg('tvcOut',ok?'📋 Code complet copié.':'Copie impossible : sélectionne le texte ou télécharge.',ok?'ok':'err')};
+$('tvcFile').onchange=async e=>{const fs=[...e.target.files];e.target.value='';const bad=[];let ok=0;
+ for(const f of fs){try{const t=await f.text();if(!/#EXTINF:/.test(t))throw 0;tvOpen(t,f.name);ok++}catch(x){bad.push(f.name)}}
+ if(ok){$('outWhich').value='tv';tvKeep();tvRender()}
+ tvcRender();setMsg('tvcMsg',bad.length?`❌ Pas de chaîne dans : ${bad.join(', ')}`:'','err')};
 </script>
 </body></html>
